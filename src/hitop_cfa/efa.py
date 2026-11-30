@@ -136,12 +136,17 @@ def dimensionality_effect_sizes(scalename, list_of_items, data_group,
     """Effect sizes of a unidimensionality violation for ONE group,
     from the 2-factor geomin EFA (requires >= 5 items and convergence).
 
-    Uses the exact Schmid-Leiman identity for two correlated factors
-    (general paths a1 = a2 = sqrt(phi) reproduce Lambda*Phi*Lambda'
-    exactly): g_i = sqrt(phi) * (l_i1 + l_i2), s_ik = l_ik * sqrt(1-phi).
-    All quantities are on the standardized latent-response scale
-    (polychoric metric) -- comparative effect sizes, not raw-score
-    reliabilities.
+    Uses a Schmid-Leiman transformation for two correlated factors with
+    EQUAL general paths a1 = a2 = sqrt(phi): g_i = sqrt(phi) * (l_i1 +
+    l_i2), s_ik = l_ik * sqrt(1-phi). This reproduces Lambda*Phi*Lambda'
+    exactly, but it is a CONVENTION, not a unique solution: with only two
+    group factors any a1*a2 = phi fits equally well, and omega_h depends
+    on the split. When phi is small the "general factor" is not
+    meaningful; read r_sum_f1 / r_sum_f2 instead. All quantities are on
+    the standardized latent-response scale (polychoric metric) --
+    comparative effect sizes, not raw-score reliabilities. They describe
+    ONE group's structure; they are not a measure of a difference between
+    groups.
 
     Returns dict:
         phi, phi_lo, phi_hi : inter-factor correlation (+95% CI from
@@ -151,9 +156,14 @@ def dimensionality_effect_sizes(scalename, list_of_items, data_group,
         omega_t   : total common share
         attenuation : sqrt(omega_h) -- multiplier on any criterion
             correlation that runs through the general factor when the
-            sum score is used
-        n_inflation : 1 / omega_h -- required-sample multiplier vs a
-            perfectly unidimensional scale for such correlations
+            sum score is used, relative to an ERROR-FREE measure of the
+            general factor (so it includes ordinary unreliability)
+        n_inflation : 1 / omega_h -- required-sample multiplier on the
+            same error-free baseline
+        attenuation_vs_unidim : sqrt(omega_h / omega_t) -- the same
+            multiplier relative to a unidimensional scale with the same
+            total reliability (the part attributable to multidimensionality)
+        n_inflation_vs_unidim : omega_t / omega_h
         r_sum_f1, r_sum_f2 : model-implied corr(sum, factor k) -- the
             conflation range of what the sum measures
         converged : False when the 2-factor EFA is unavailable
@@ -209,6 +219,8 @@ def dimensionality_effect_sizes(scalename, list_of_items, data_group,
                omega_h=omega_h, omega_t=omega_t,
                attenuation=float(np.sqrt(omega_h)),
                n_inflation=float(1 / omega_h),
+               attenuation_vs_unidim=float(np.sqrt(omega_h / omega_t)),
+               n_inflation_vs_unidim=float(omega_t / omega_h),
                r_sum_f1=r_sum_f1, r_sum_f2=r_sum_f2)
     if verbose:
         print(f'  phi = {phi:.3f} [{phi_lo:.3f}, {phi_hi:.3f}]  '

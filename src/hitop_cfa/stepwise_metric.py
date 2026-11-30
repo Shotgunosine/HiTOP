@@ -28,10 +28,11 @@ import pandas as pd
 
 from .r_env import localconverter, pandas2ri, ro, set_seeds
 from .fit import (check_secondary_criteria, extract_p,
-                  permute_measeq_with_retry, push_model_to_r)
+                  permute_measeq_with_retry, push_model_to_r,
+                  take_permute_usage)
 from .measeq import (WU_ESTABROOK_LEVELS, assert_level_adds_df,
-                     extract_item_mis_from_thresholds, fit_is_converged,
-                     fit_measeq_level)
+                     extract_item_mis_from_thresholds, fit_df,
+                     fit_is_converged, fit_measeq_level)
 
 DEFAULT_CFI_TIE_TOLERANCE = 0.001
 DEFAULT_TLI_TIE_TOLERANCE = 0.001
@@ -64,6 +65,13 @@ def cfa_test_metric_with_mi(scalename, list_of_items, mydata_python, mydata_temp
               "configural failure")
         config_p, config_passed_primary, config_passed = np.nan, False, False
         cfi = tli = rmsea = np.nan
+        config_status = 'nonconverged'
+    elif fit_df('fit_config') == 0:
+        # saturated 3-item model: nothing to test (see measeq.fit_df); no
+        # permutation is run and the ladder continues
+        config_p, config_passed_primary, config_passed = np.nan, False, True
+        _, cfi, tli, rmsea = check_secondary_criteria(fit_config)
+        config_status = 'not_testable'
     else:
         out_config = permute_measeq_with_retry(num_iter, cpus_to_use,
                                                con=fit_config)
@@ -71,9 +79,12 @@ def cfa_test_metric_with_mi(scalename, list_of_items, mydata_python, mydata_temp
         config_passed_primary = (config_p >= 0.05)
         config_passed_secondary, cfi, tli, rmsea = check_secondary_criteria(fit_config)
         config_passed = config_passed_primary or config_passed_secondary
+        config_status = ('pass' if config_passed_primary else
+                         'rescued' if config_passed_secondary else 'fail')
 
     result = {
         'config_p':              config_p,
+        'config_status':         config_status,
         'config_passed':         config_passed,
         'config_passed_primary': config_passed_primary,
         'config_cfi':            cfi,
@@ -224,6 +235,7 @@ def _build_history_row(iteration, phase, items, candidate_dropped,
 
     for name, r in pair_results.items():
         row[f'{name}_config_p']              = r['config_p']
+        row[f'{name}_config_status']         = r.get('config_status')
         row[f'{name}_config_passed']         = r['config_passed']
         row[f'{name}_config_passed_primary'] = r['config_passed_primary']
         row[f'{name}_config_cfi']            = r['config_cfi']
@@ -265,6 +277,9 @@ def _build_history_row(iteration, phase, items, candidate_dropped,
     row['cfi_tied_count']       = cfi_tied_count
     row['tli_tied_count']       = tli_tied_count
     row['mis_used']             = mis_used
+    # workers actually used by the permutation tests since the previous
+    # history row, and whether a fallback fired (fit.take_permute_usage)
+    row.update(take_permute_usage())
     return row
 
 
@@ -285,6 +300,18 @@ def _pick_by_cascade(passing_entries, cfi_tie_tolerance, tli_tie_tolerance):
         return tli_tied[0], 'tli_tiebreaker', cfi_tied_count, tli_tied_count
 
     best = min(tli_tied, key=lambda r: r[3])
+    still_tied = [r for r in tli_tied if r[3] <= best[3] + 1e-9]
+    if len(still_tied) > 1:
+        # Nothing separates the candidates: this happens when they are
+        # saturated 3-item sets (CFI = TLI = 1, RMSEA = 0 for all of them).
+        # min() then returns the first in itertools.combinations order, so
+        # the pick is ARBITRARY. Recorded as such in the history so the
+        # resulting core is not read as an empirical choice.
+        print(f"  [WARN] {len(still_tied)} candidates are tied on CFI, TLI "
+              f"and RMSEA; taking the first in enumeration order "
+              f"(arbitrary): {best[0]}")
+        return (best, 'arbitrary_first_of_ties', cfi_tied_count,
+                tli_tied_count)
     return best, 'rmsea_tiebreaker', cfi_tied_count, tli_tied_count
 
 

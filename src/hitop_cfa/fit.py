@@ -14,7 +14,8 @@ import numpy as np
 
 from .r_env import RRuntimeError, ro, semtools, set_seeds
 from .measeq import (LEVEL_NEW_PARAMS, WU_ESTABROOK_LEVELS,
-                     assert_level_adds_df, fit_is_converged, fit_measeq_level)
+                     assert_level_adds_df, fit_df, fit_is_converged,
+                     fit_measeq_level)
 
 LEVEL_NAMES = [name for name, _ in WU_ESTABROOK_LEVELS]
 LEVEL_GROUP_EQUAL = dict(WU_ESTABROOK_LEVELS)
@@ -83,20 +84,78 @@ def permute_measeq_with_retry(num_iter, cpus_to_use, **kwargs):
     (LAPACK dgesdd); retry with half the workers, then serially. This is the
     single permutation entry point for the whole package so every caller
     gets the same fallbacks.
+
+    Reproducibility note: semTools resets the seed to 12345 on every
+    multicore call, but the permutation draws depend on the number of
+    workers (one RNG stream per worker), and the serial path does not reset
+    the seed at all. So p-values are reproducible only for a given
+    ``cpus_to_use`` and only when no fallback fires. Every fallback is
+    therefore printed and counted in ``PERMUTE_FALLBACKS``, and every call
+    appends the worker count ACTUALLY used (0 = serial) and the fallback
+    that fired to ``PERMUTE_CALLS``. Callers that save results read that
+    record with ``take_permute_usage()`` and store it beside the p-values
+    (``workers_used``, ``permute_fallback``); the requested ``cpus_to_use``
+    alone is wrong after a fallback.
     """
     try:
-        return semtools.permuteMeasEq(
+        out = semtools.permuteMeasEq(
             nPermute=num_iter, parallelType="multicore", ncpus=cpus_to_use,
             **kwargs)
-    except RRuntimeError:
+        PERMUTE_CALLS.append((int(cpus_to_use), 'none'))
+        return out
+    except RRuntimeError as exc:
+        PERMUTE_FALLBACKS['half_workers'] += 1
+        print(f"  [WARN] permuteMeasEq failed with {cpus_to_use} workers "
+              f"({exc!r}); retrying with {cpus_to_use // 2} -- the "
+              f"permutation draws differ from a {cpus_to_use}-worker run")
         try:
-            return semtools.permuteMeasEq(
+            out = semtools.permuteMeasEq(
                 nPermute=num_iter, parallelType="multicore",
                 ncpus=cpus_to_use // 2, **kwargs)
-        except RRuntimeError:
-            return semtools.permuteMeasEq(
-                nPermute=num_iter, parallelType="no", ncpus=cpus_to_use // 2,
+            PERMUTE_CALLS.append((int(cpus_to_use // 2), 'half_workers'))
+            return out
+        except RRuntimeError as exc2:
+            PERMUTE_FALLBACKS['serial'] += 1
+            print(f"  [WARN] permuteMeasEq failed again ({exc2!r}); running "
+                  f"serially -- the seed is NOT reset on this path")
+            out = semtools.permuteMeasEq(
+                nPermute=num_iter, parallelType="none", showProgress=False,
                 **kwargs)
+            PERMUTE_CALLS.append((0, 'serial'))
+            return out
+
+
+# how often each fallback of permute_measeq_with_retry fired in this session
+PERMUTE_FALLBACKS = {'half_workers': 0, 'serial': 0}
+
+# one (workers actually used, fallback) entry per permuteMeasEq call, and the
+# position up to which callers have already collected them
+PERMUTE_CALLS = []
+_PERMUTE_TAKEN = [0]
+_FALLBACK_RANK = {'none': 0, 'half_workers': 1, 'serial': 2}
+
+
+def take_permute_usage():
+    """Summarise the permuteMeasEq calls made since the previous call of
+    this function, for storing beside saved p-values:
+
+        workers_used     : smallest worker count actually used (0 = a serial,
+                           unseeded run; None if no permutation test ran)
+        permute_fallback : 'none', 'half_workers' or 'serial' (the worst one)
+        n_permute_calls  : number of permutation tests covered
+
+    A result is seed-reproducible only when ``permute_fallback`` is 'none'
+    and the rerun uses the same ``workers_used``.
+    """
+    calls = PERMUTE_CALLS[_PERMUTE_TAKEN[0]:]
+    _PERMUTE_TAKEN[0] = len(PERMUTE_CALLS)
+    if not calls:
+        return dict(workers_used=None, permute_fallback='none',
+                    n_permute_calls=0)
+    return dict(workers_used=min(w for w, _ in calls),
+                permute_fallback=max((f for _, f in calls),
+                                     key=_FALLBACK_RANK.get),
+                n_permute_calls=len(calls))
 
 
 def print_summary(obj):
@@ -184,7 +243,7 @@ def cfa_levels(whichcfa):
 
 def cfa_helper_func(scalename, list_of_items, mydata_python, mydata_temp_path,
                     num_iter, cpus_to_use, max_level='strict',
-                    parameterization="theta"):
+                    parameterization="theta", return_status=False):
     # Helper CFA funct
     # Inputs:
     # --> scalename - string of scale name: 'appetite_loss'
@@ -206,7 +265,12 @@ def cfa_helper_func(scalename, list_of_items, mydata_python, mydata_temp_path,
     # Returns (flag_passed_metric, config_p, thresholds_p, metric_p,
     # scalar_p, strict_p); p-values are floats (extract_p reads the exact
     # permutation p from the permuteMeasEq object), with the string 'NA'
-    # for untested levels.
+    # for untested levels. With return_status=True a seventh element is
+    # appended: the configural status, one of 'pass' (permutation p >= .05),
+    # 'rescued' (p < .05 but the secondary fit criteria passed),
+    # 'fail', 'not_testable' (df = 0: a saturated 3-item model; no
+    # permutation is run, config_p is NaN and the ladder continues) or
+    # 'nonconverged'.
 
     # SETTING THE SEED HERE, JUST TO BE SURE IT IS SET TO THE SAME THING EVERY TIME I RUN THIS HELPER FUNCTION
     set_seeds(12345)
@@ -228,21 +292,39 @@ def cfa_helper_func(scalename, list_of_items, mydata_python, mydata_temp_path,
         ps['configural'] = np.nan
         for level in LEVEL_NAMES[1:]:
             print(f'{_LEVEL_PRINT[level]} N/A')
-        return (flag_passed_metric, ps['configural'], ps['thresholds'],
-                ps['metric'], ps['scalar'], ps['strict'])
+        out = (flag_passed_metric, ps['configural'], ps['thresholds'],
+               ps['metric'], ps['scalar'], ps['strict'])
+        return out + ('nonconverged',) if return_status else out
 
+    if fit_df('fit_configural') == 0:
+        # Saturated model (three items): chi-square is zero up to optimiser
+        # precision, so a permutation p would compare floating-point
+        # residue. Nothing to test; continue to the thresholds level.
+        print('CONFIG NOT TESTABLE (df = 0, saturated model) -- no '
+              'permutation run; continuing to thresholds')
+        config_p = np.nan
+        ps['configural'] = config_p
+        config_status = 'not_testable'
+        flag_passed_config = True
+    else:
+        config_status = None
     # In the case of testing configural invariance when modelType = "mgcfa",
     # con is the configural model (implicitly, the unconstrained model is the
     # saturated model, so use the defaults uncon = NULL and param = NULL).
-    out_config = permute_measeq_with_retry(num_iter, cpus_to_use,
-                                           con=fit_config)
-    config_p = extract_p(out_config)
-    ps['configural'] = config_p
-    if config_p >= 0.05:
+    if config_status is None:
+        out_config = permute_measeq_with_retry(num_iter, cpus_to_use,
+                                               con=fit_config)
+        config_p = extract_p(out_config)
+        ps['configural'] = config_p
+    if config_status == 'not_testable':
+        pass
+    elif config_p >= 0.05:
         print(f'CONFIG INVARIANT chisq p = {round(config_p, 4)}')
         flag_passed_config = True
+        config_status = 'pass'
     else:
         (flag_passed_config, my_cfi, my_tli, my_rmsea) = check_secondary_criteria(fit_config)
+        config_status = 'rescued' if flag_passed_config else 'fail'
         if flag_passed_config:
             print(f'CONFIG chisq p = {round(config_p, 4)}')
             print(f'PASSED SECONDARY CRITERIA WITH CFI = {round(my_cfi, 4)} TLI = {round(my_tli, 4)} RMSEA = {round(my_rmsea, 4)}')
@@ -299,8 +381,9 @@ def cfa_helper_func(scalename, list_of_items, mydata_python, mydata_temp_path,
         if ps[level] == 'NA':
             print(f'{_LEVEL_PRINT[level]} N/A')
 
-    return (flag_passed_metric, ps['configural'], ps['thresholds'],
-            ps['metric'], ps['scalar'], ps['strict'])
+    out = (flag_passed_metric, ps['configural'], ps['thresholds'],
+           ps['metric'], ps['scalar'], ps['strict'])
+    return out + (config_status,) if return_status else out
 
 
 def run_specific_cfa(whichscale, item_list, whichcfa, datasets, temp_path,
@@ -323,7 +406,9 @@ def run_specific_cfa(whichscale, item_list, whichcfa, datasets, temp_path,
     flags = []
     for pair, data in datasets.items():
         print(f'\n -----> {pair} <----- ')
-        flag_metric, pconfig, pthresholds, pmetric, pscalar, pstrict = cfa_helper_func(
+        take_permute_usage()          # start this pair's record afresh
+        (flag_metric, pconfig, pthresholds, pmetric, pscalar, pstrict,
+         config_status) = cfa_helper_func(
                         scalename=whichscale,
                         list_of_items=item_list,
                         mydata_python=data,
@@ -331,7 +416,8 @@ def run_specific_cfa(whichscale, item_list, whichcfa, datasets, temp_path,
                         num_iter=num_iter,
                         cpus_to_use=cpus_to_use,
                         max_level=whichcfa,
-                        parameterization=parameterization)
+                        parameterization=parameterization,
+                        return_status=True)
         flags.append(flag_metric)
         row = dict(
             pair=pair,
@@ -339,7 +425,15 @@ def run_specific_cfa(whichscale, item_list, whichcfa, datasets, temp_path,
             pthresholds=pthresholds,
             pmetric=pmetric,
             pscalar=pscalar,
-            pstrict=pstrict
+            pstrict=pstrict,
+            # explicit configural status (see cfa_helper_func) so readers do
+            # not have to infer it from the pattern of p-values
+            config_status=config_status,
+            n_items=len(item_list),
+            # requested workers, then what the permutation tests actually
+            # used (they differ after a fallback; see take_permute_usage)
+            cpus_to_use=cpus_to_use,
+            **take_permute_usage(),
         )
         res.append(row)
 

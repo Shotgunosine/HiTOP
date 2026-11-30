@@ -1,18 +1,48 @@
 """Preregistered convergent (C1-C7) and divergent (D1-D5) validity tests.
 
-Faithful extraction of the analysis code embedded in
+Started as an extraction of the analysis code embedded in
 notebooks/NB_4_convdiv.ipynb so other notebooks (NB_core_effects) can run
-the identical tests against different invariant-core sets. Function bodies
-match the NB_4 cells; the only changes are parameterization (a cores frame,
-column lists, and an rng are passed in instead of read from notebook
-globals). Statistical behavior -- Spearman via pingouin, logistic GLM for
-C7, mutual_info_classif with the fixed random_state, sample_type-stratified
-permutations, frac=.8 no-replacement bootstraps -- is unchanged.
+the same tests against different invariant-core sets. The preregistered
+statistics are unchanged (Spearman via pingouin, logistic GLM for C7,
+scikit-learn's mutual_info_classif with k = 3, permutations stratified by
+sample_type). Following the 2026-11 review and audit
+(HANDOFF_review_findings_and_fixes.md, HANDOFF_review_audit_addendum.md)
+this module now differs from NB_4 in five ways:
+
+1. TWO-SIDED tests, as preregistered. p = min(1, 2 * min(upper tail, lower
+   tail)) (equal-tail; the permutation null is not centred on zero).
+   A hypothesis is "supported" when 2 * upper-tail p < .05 and "significant
+   in the unpredicted direction" when 2 * lower-tail p < .05.
+2. SEED-AVERAGED mutual information. The sum scores are integers with many
+   ties; scikit-learn breaks ties with random noise, so a single-seed MI
+   depends materially on an arbitrary seed (SD .010-.016 against a
+   permutation-null SD of about .02). Every MI is the mean over
+   N_MI_SEEDS independent noise draws, for observed, permuted and
+   subsampled data alike. The prereg fixes the function and k, not the
+   seed.
+3. HALF-SAMPLE intervals. Intervals are the observed statistic plus the
+   2.5/97.5 percentiles of the deviations of 50% subsamples (without
+   replacement, within sample_type) from their mean. At a 50% fraction the
+   subsample spread equals the sampling spread with no scale factor. (A
+   with-replacement bootstrap duplicates points, which breaks the
+   nearest-neighbour MI estimator; the earlier 80% subsamples gave
+   intervals roughly half to two-thirds of the correct width.)
+4. PREFER-NOT-TO-ANSWER exclusions, per hypothesis, as preregistered:
+   anyone who refused a question that an indicator requires is dropped
+   from the analyses using that indicator (flags *_pna from NB_1). D1 uses
+   no indicator and keeps everyone.
+5. Correlation r and p are no longer rounded before the significance test.
+
+Mutual information is bounded by the entropy of the label, so an MI
+DIFFERENCE between a common and a rare indicator is partly a base-rate
+effect. divergent_auc_table() reports AUCs, pooled and within sample, as
+a base-rate-free companion; the preregistered MI statistic stays primary.
 """
 import pandas as pd
 import numpy as np
 from scipy import stats
 from sklearn.feature_selection import mutual_info_classif
+from sklearn.metrics import roc_auc_score
 import pingouin as pg
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
@@ -93,17 +123,41 @@ def add_core_aliases(data_frames, core_resolution):
 
 def do_correlation(col1, col2):
     corr_result = pg.corr(col1, col2, method='spearman')
-    my_r = corr_result.iloc[0]['r']
-    my_r = "{:.2f}".format(float(my_r))
+    # floats, unrounded: rounding p to 3 decimals before comparing with .05
+    # would misread e.g. p = .0496
+    my_r = float(corr_result.iloc[0]['r'])
     my_ci = corr_result.iloc[0]['CI95']
     my_ci_1 = my_ci[0]
     my_ci_2 = my_ci[1]
-    my_p = corr_result.iloc[0]['p_val']
-    my_p = "{:.3f}".format(float(my_p))
+    my_p = float(corr_result.iloc[0]['p_val'])
     return (my_p, my_r, my_ci_1, my_ci_2)
 
 
-def check_convergent_hypotheses(mydata, hitop_sum_cols):
+def _pna_mask(data, flags, pna_rule='literal'):
+    """Rows to EXCLUDE for an analysis that uses the indicators behind
+    ``flags`` (a list of *_pna column names created in NB_1).
+
+    pna_rule='literal' (primary; the prereg text): drop anyone who answered
+    "Prefer not to answer" to any required question. 'three_valued'
+    (sensitivity): for moodanxiety_bothered only, keep a respondent who
+    refused one of mood/anxiety but is True on the other, since the OR is
+    then determined."""
+    missing = [f for f in flags if f not in data.columns]
+    if missing:
+        raise KeyError(
+            f"exclusion flag column(s) {missing} not found. Re-run "
+            f"NB_1_preprocess_and_descriptive.ipynb to regenerate "
+            f"data/finaldata with the *_pna columns.")
+    mask = np.zeros(len(data), dtype=bool)
+    for f in flags:
+        col = data[f].astype(bool).values
+        if f == 'moodanxiety_pna' and pna_rule == 'three_valued':
+            col = col & ~data['moodanxiety_bothered'].astype(bool).values
+        mask |= col
+    return mask
+
+
+def check_convergent_hypotheses(mydata, hitop_sum_cols, pna_rule='literal'):
     '''
     tests convergent hypotheses; for hitop scales we use inv cores when
     appropriate (mydata must carry the hitop_{scale}__core alias columns)
@@ -139,6 +193,7 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
             'ci_upper': float(ci2),
             'significant': significant,
             'supported': supported,
+            'n': int(len(mydata)),
         })
         return significant, supported
 
@@ -150,7 +205,7 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
     sig, sup = record_correlation('C1', 'hitop_anhedonic_depression__core',
                                   'phq_sum', p, r, ci1, ci2,
                                   expected_direction='positive')
-    print(f"p-val = {p} and r = {r}({ci1}, {ci2}); "
+    print(f"p-val = {p:.3g} and r = {r:.2f}({ci1}, {ci2}); "
           f"significant={sig}, supported={sup}")
 
     print('\n-----> HYPOTHESIS C2 <-----\n')
@@ -159,7 +214,7 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
     sig, sup = record_correlation('C2', 'hitop_well_being__core', 'phq_sum',
                                   p, r, ci1, ci2,
                                   expected_direction='negative')
-    print(f"p-val = {p} and r = {r}({ci1}, {ci2}); "
+    print(f"p-val = {p:.3g} and r = {r:.2f}({ci1}, {ci2}); "
           f"significant={sig}, supported={sup}")
 
     print('\n-----> HYPOTHESIS C3 <-----\n')
@@ -168,7 +223,7 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
     sig, sup = record_correlation('C3', 'hitop_anxious_worry__core',
                                   'gad_sum', p, r, ci1, ci2,
                                   expected_direction='positive')
-    print(f"p-val = {p} and r = {r}({ci1}, {ci2}); "
+    print(f"p-val = {p:.3g} and r = {r:.2f}({ci1}, {ci2}); "
           f"significant={sig}, supported={sup}")
 
     print('\n-----> HYPOTHESIS C4 <-----\n')
@@ -178,7 +233,7 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
     sig, sup = record_correlation('C4', 'hitop_appetite_sum', 'phq_5',
                                   p, r, ci1, ci2,
                                   expected_direction='positive')
-    print(f"p-val = {p} and r = {r}({ci1}, {ci2}); "
+    print(f"p-val = {p:.3g} and r = {r:.2f}({ci1}, {ci2}); "
           f"significant={sig}, supported={sup}")
 
     print('\n-----> HYPOTHESIS C5 <-----\n')
@@ -187,7 +242,7 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
     sig, sup = record_correlation('C5', 'hitop_cognitive_problems__core',
                                   'phq_7', p, r, ci1, ci2,
                                   expected_direction='positive')
-    print(f"p-val = {p} and r = {r}({ci1}, {ci2}); "
+    print(f"p-val = {p:.3g} and r = {r:.2f}({ci1}, {ci2}); "
           f"significant={sig}, supported={sup}")
 
     print('\n-----> HYPOTHESIS C6 <-----\n')
@@ -196,13 +251,19 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
     sig, sup = record_correlation('C6', 'hitop_insomnia__core', 'phq_3',
                                   p, r, ci1, ci2,
                                   expected_direction='positive')
-    print(f"p-val = {p} and r = {r}({ci1}, {ci2}); "
+    print(f"p-val = {p:.3g} and r = {r:.2f}({ci1}, {ci2}); "
           f"significant={sig}, supported={sup}")
 
     print('\n-----> HYPOTHESIS C7 <-----\n')
     mydata['hitop_sum_new'] = mydata.loc[:, hitop_sum_cols].sum(axis=1)
     mydata['moodanxiety_bothered_int'] = (
         mydata.moodanxiety_bothered.astype(int))
+    # prereg (Missing data): respondents who answered "Prefer not to
+    # answer" to a question the indicator requires are excluded from C7
+    n_before = len(mydata)
+    mydata = mydata.loc[~_pna_mask(mydata, ['moodanxiety_pna'], pna_rule)]
+    print(f'C7: excluded {n_before - len(mydata)} of {n_before} respondents '
+          f'(prefer not to answer; rule = {pna_rule})')
     formula = 'moodanxiety_bothered_int ~ hitop_sum_new'
     model = smf.glm(formula=formula, data=mydata,
                     family=sm.families.Binomial())
@@ -223,6 +284,7 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
         'ci_upper': float(conf_int.iloc[1, 1]),
         'significant': significant_c7,
         'supported': significant_c7 and coef > 0,
+        'n': int(len(mydata)),
     })
     print(f"C7 p-val = {p_val_hitop_sum_float:.6f}; "
           f"significant={significant_c7}")
@@ -247,115 +309,49 @@ def check_convergent_hypotheses(mydata, hitop_sum_cols):
             'significant': result.pvalues.iloc[1] < 0.05,
             'supported': (result.pvalues.iloc[1] < 0.05
                           and result.params.iloc[1] > 0),
+            'n': int(len(mydata.query(sample_query))),
         })
 
     print('\n --- CONV ANALYSIS DONE ---')
     return pd.DataFrame(results)
 
 
-def calc_dhs(df, pid=0, random_state=2342393490, cols_to_z=None):
-    if cols_to_z is None:
-        cols_to_z = [
-            'gad_phq_sum',
-            'hitop_sum_invcores',
-            'baars_sum',
-            'baars_sum_d3',
-            'hitop_all_depression__core',
-            'hitop_all_anxiety__core'
-        ]
-    df = df.copy()
-    for cc in cols_to_z:
-        df[cc] = (df[cc] - df[cc].mean()) / df[cc].std()
-    # -------------------------------------------------------------------
-    # D1: stronger correlation of HiTOP sum with GAD-7+PHQ-8 than BAARS-IV
-    gad_phq_v_hitop = stats.spearmanr(df.gad_phq_sum,
-                                      df.hitop_sum_invcores)[0]
-    baars_v_hitop = stats.spearmanr(df.baars_sum, df.hitop_sum_invcores)[0]
-    d1 = gad_phq_v_hitop - baars_v_hitop
-    # -------------------------------------------------------------------
-    # D2: HiTOP sum better predicts moodanxiety_bothered than
-    # attention_bothered
-    hitop_v_mab = mutual_info_classif(
-        df.hitop_sum_invcores.values.reshape((-1, 1)),
-        df.moodanxiety_bothered.values, random_state=random_state)[0]
-    hitop_v_ab = mutual_info_classif(
-        df.hitop_sum_invcores.values.reshape((-1, 1)),
-        df.attention_bothered.values, random_state=random_state)[0]
-    d2 = hitop_v_mab - hitop_v_ab
-    # -------------------------------------------------------------------
-    # D3: BAARS-IV total better predicts attention_bothered than
-    # moodanxiety_bothered
-    baars_v_ab = mutual_info_classif(
-        df.baars_sum_d3.values.reshape((-1, 1)),
-        df.attention_bothered.values, random_state=random_state)[0]
-    baars_v_mab = mutual_info_classif(
-        df.baars_sum_d3.values.reshape((-1, 1)),
-        df.moodanxiety_bothered.values, random_state=random_state)[0]
-    d3 = baars_v_ab - baars_v_mab
-    # -------------------------------------------------------------------
-    # D4: HiTOP mood-scale sum better predicts mood_bothered than
-    # anxiety_bothered
-    hitopdep_v_mb = mutual_info_classif(
-        df.hitop_all_depression__core.values.reshape((-1, 1)),
-        df.mood_bothered.values, random_state=random_state)[0]
-    hitopdep_v_ab = mutual_info_classif(
-        df.hitop_all_depression__core.values.reshape((-1, 1)),
-        df.anxiety_bothered.values, random_state=random_state)[0]
-    d4 = hitopdep_v_mb - hitopdep_v_ab
-    # exploratory 4, just use the anhedonic depression core
-    hitopanhdep_v_mb = mutual_info_classif(
-        df.hitop_anhedonic_depression__core.values.reshape((-1, 1)),
-        df.mood_bothered.values, random_state=random_state)[0]
-    hitopanhdep_v_ab = mutual_info_classif(
-        df.hitop_anhedonic_depression__core.values.reshape((-1, 1)),
-        df.anxiety_bothered.values, random_state=random_state)[0]
-    exd4 = hitopanhdep_v_mb - hitopanhdep_v_ab
-    # -------------------------------------------------------------------
-    # D5: HiTOP anxiety-scale sum better predicts anxiety_bothered than
-    # mood_bothered
-    hitopanx_v_ab = mutual_info_classif(
-        df.hitop_all_anxiety__core.values.reshape((-1, 1)),
-        df.anxiety_bothered.values, random_state=random_state)[0]
-    hitopanx_v_mb = mutual_info_classif(
-        df.hitop_all_anxiety__core.values.reshape((-1, 1)),
-        df.mood_bothered.values, random_state=random_state)[0]
-    d5 = hitopanx_v_ab - hitopanx_v_mb
-    # exploratory 5, just use the anxious worry core
-    hitopanxwor_v_ab = mutual_info_classif(
-        df.hitop_anxious_worry__core.values.reshape((-1, 1)),
-        df.anxiety_bothered.values, random_state=random_state)[0]
-    hitopanxwor_v_mb = mutual_info_classif(
-        df.hitop_anxious_worry__core.values.reshape((-1, 1)),
-        df.mood_bothered.values, random_state=random_state)[0]
-    exd5 = hitopanxwor_v_ab - hitopanxwor_v_mb
+# ---------------------------------------------------------------------------
+# Divergent hypotheses
+# ---------------------------------------------------------------------------
+MI_SEED = 2342393490     # base seed of the tie-breaking noise (as in NB_4)
+N_MI_SEEDS = 20          # independent noise draws averaged per MI estimate
 
-    return dict(
-        pid=pid,
-        gad_phq_v_hitop=gad_phq_v_hitop,
-        baars_v_hitop=baars_v_hitop,
-        d1=d1,
-        hitop_v_mab=hitop_v_mab,
-        hitop_v_ab=hitop_v_ab,
-        d2=d2,
-        baars_v_ab=baars_v_ab,
-        baars_v_mab=baars_v_mab,
-        d3=d3,
-        hitopdep_v_mb=hitopdep_v_mb,
-        hitopdep_v_ab=hitopdep_v_ab,
-        d4=d4,
-        hitopanx_v_ab=hitopanx_v_ab,
-        hitopanx_v_mb=hitopanx_v_mb,
-        d5=d5,
-        hitopanhdep_v_mb=hitopanhdep_v_mb,
-        hitopanhdep_v_ab=hitopanhdep_v_ab,
-        exd4=exd4,
-        hitopanxwor_v_ab=hitopanxwor_v_ab,
-        hitopanxwor_v_mb=hitopanxwor_v_mb,
-        exd5=exd5
-    )
-
-
+# statistic = MI(feature, predicted label) - MI(feature, other label):
+#   name -> (feature, predicted label, other label, name of a, name of b)
+MI_HYPS = {
+    # D2: HiTOP sum predicts moodanxiety_bothered better than attention_bothered
+    'd2': ('hitop_sum_invcores', 'moodanxiety_bothered', 'attention_bothered',
+           'hitop_v_mab', 'hitop_v_ab'),
+    # D3: BAARS-IV total predicts attention_bothered better than moodanxiety
+    'd3': ('baars_sum_d3', 'attention_bothered', 'moodanxiety_bothered',
+           'baars_v_ab', 'baars_v_mab'),
+    # D4: HiTOP mood-scale sum predicts mood_bothered better than anxiety
+    'd4': ('hitop_all_depression__core', 'mood_bothered', 'anxiety_bothered',
+           'hitopdep_v_mb', 'hitopdep_v_ab'),
+    # D5: HiTOP anxiety-scale sum predicts anxiety_bothered better than mood
+    'd5': ('hitop_all_anxiety__core', 'anxiety_bothered', 'mood_bothered',
+           'hitopanx_v_ab', 'hitopanx_v_mb'),
+    # exploratory 4 / 5: a single scale instead of the domain sum
+    'exd4': ('hitop_anhedonic_depression__core', 'mood_bothered',
+             'anxiety_bothered', 'hitopanhdep_v_mb', 'hitopanhdep_v_ab'),
+    'exd5': ('hitop_anxious_worry__core', 'anxiety_bothered',
+             'mood_bothered', 'hitopanxwor_v_ab', 'hitopanxwor_v_mb'),
+}
 DH_NAMES = ['d1', 'd2', 'd3', 'd4', 'd5', 'exd4', 'exd5']
+
+# Which respondents each hypothesis may use (prereg, Missing data): the
+# exclusion flags of every indicator the hypothesis needs.
+HYP_ROWSETS = [
+    ('all', ['d1'], []),
+    ('moodanx_attn', ['d2', 'd3'], ['moodanxiety_pna', 'attention_pna']),
+    ('moodanx', ['d4', 'd5', 'exd4', 'exd5'], ['mood_pna', 'anxiety_pna']),
+]
 
 COLS_FOR_D = [
     'gad_phq_sum',
@@ -379,6 +375,61 @@ PERMED_COLS = [
     'mood_bothered',
     'anxiety_bothered'
 ]
+COLS_TO_Z = [
+    'gad_phq_sum',
+    'hitop_sum_invcores',
+    'baars_sum',
+    'baars_sum_d3',
+    'hitop_all_depression__core',
+    'hitop_all_anxiety__core'
+]
+PNA_FLAGS = ['mood_pna', 'anxiety_pna', 'attention_pna', 'moodanxiety_pna']
+
+
+def _mi(x, y, n_seeds=1, random_state=MI_SEED):
+    """scikit-learn mutual_info_classif (continuous feature, k = 3), averaged
+    over ``n_seeds`` independent draws of its tie-breaking noise.
+
+    The feature is passed as ``n_seeds`` identical columns: scikit-learn adds
+    independent noise to each column, so one call returns ``n_seeds``
+    estimates that differ only in how ties are broken. With n_seeds=1 this
+    is exactly the original single-seed call."""
+    X = np.repeat(np.asarray(x, dtype=float).reshape(-1, 1), n_seeds, axis=1)
+    return float(mutual_info_classif(X, np.asarray(y), n_neighbors=3,
+                                     random_state=random_state).mean())
+
+
+def calc_dhs(df, pid=0, random_state=MI_SEED, cols_to_z=None, hyps=None,
+             n_seeds=1):
+    """Divergent statistics for one dataset (observed, permuted or
+    subsampled). ``hyps`` restricts which hypotheses are computed (default
+    all); ``n_seeds`` is the number of tie-breaking noise draws averaged per
+    MI (1 reproduces the original single-seed behaviour)."""
+    if cols_to_z is None:
+        cols_to_z = COLS_TO_Z
+    if hyps is None:
+        hyps = DH_NAMES
+    df = df.copy()
+    for cc in cols_to_z:
+        if cc in df.columns:
+            df[cc] = (df[cc] - df[cc].mean()) / df[cc].std()
+    out = dict(pid=pid)
+    if 'd1' in hyps:
+        # D1: stronger correlation of HiTOP sum with GAD-7+PHQ-8 than BAARS-IV
+        out['gad_phq_v_hitop'] = stats.spearmanr(df.gad_phq_sum,
+                                                 df.hitop_sum_invcores)[0]
+        out['baars_v_hitop'] = stats.spearmanr(df.baars_sum,
+                                               df.hitop_sum_invcores)[0]
+        out['d1'] = out['gad_phq_v_hitop'] - out['baars_v_hitop']
+    for dh, (feat, lab_a, lab_b, name_a, name_b) in MI_HYPS.items():
+        if dh not in hyps:
+            continue
+        out[name_a] = _mi(df[feat].values, df[lab_a].values, n_seeds,
+                          random_state)
+        out[name_b] = _mi(df[feat].values, df[lab_b].values, n_seeds,
+                          random_state)
+        out[dh] = out[name_a] - out[name_b]
+    return out
 
 
 def prepare_divergent_data(data_combined, hitop_sum_cols, dep_scales,
@@ -395,57 +446,163 @@ def prepare_divergent_data(data_combined, hitop_sum_cols, dep_scales,
     return mydata
 
 
-def run_divergent(mydata, rng, nperms=1000, nboots=1000):
-    """Observed D statistics + stratified permutation p's + bootstrap CIs.
-
-    Returns (perm_res, bootdf, pvals) where perm_res row 0 (pid=-1) is the
-    observed statistics and pvals maps d1..exd5 to one-sided permutation
-    p-values, exactly as in NB_4."""
-    nonpermed_cols = [cc for cc in COLS_FOR_D if cc not in PERMED_COLS]
-    ogddat = mydata.loc[:, ['caseid', 'sample_type'] + COLS_FOR_D].copy()
-    ddat = mydata.loc[:, ['caseid', 'sample_type'] + COLS_FOR_D].copy()
-    ddat['pid'] = -1
-
-    perm_res = [calc_dhs(ogddat, pid=-1)]
-    for pid in range(nperms):
-        permed_data = pd.concat(
-            (ddat.loc[:, nonpermed_cols],
-             ddat.loc[:, ['sample_type'] + PERMED_COLS]
-             .groupby("sample_type")
-             .sample(frac=1, replace=False, random_state=rng)
-             .reset_index(drop=True)),
-            axis=1)
-        perm_res.append(calc_dhs(permed_data, pid=pid))
-    perm_res = pd.DataFrame(perm_res)
-
-    pvals = {}
-    for dh in DH_NAMES:
-        pvals[dh] = (perm_res.loc[0, dh] <= perm_res[dh]).mean()
-        print(f"{dh}:{pvals[dh]}")
-
-    bootdf = []
-    for bid in range(nboots):
-        boot_data = (ddat.groupby('sample_type')
-                     .sample(frac=0.8, replace=False, random_state=rng)
-                     .reset_index())
-        bootdf.append(calc_dhs(boot_data, pid=bid))
-    bootdf = pd.DataFrame(bootdf).rename(columns={'pid': 'bid'})
-    return perm_res, bootdf, pvals
+# data shared with forked workers (set in run_divergent before the pool
+# starts, so nothing large is pickled per task)
+_SHARED = {}
 
 
-def divergent_results_table(perm_res, bootdf, pvals):
-    """Tidy one-row-per-hypothesis frame: observed stat, permutation p,
-    bootstrap 2.5/97.5 percentiles, significance."""
-    qs = bootdf.quantile([0.025, 0.975])
+def _divergent_task(task):
+    kind, pid, index = task
+    frame = _SHARED['frame']
+    if kind == 'perm':
+        frame = frame.copy()
+        for col in PERMED_COLS:      # column by column: keeps each dtype
+            frame[col] = frame[col].values[index]
+    elif kind == 'sub':
+        frame = frame.iloc[index]
+    return calc_dhs(frame, pid=pid, hyps=_SHARED['hyps'],
+                    n_seeds=_SHARED['n_seeds'])
+
+
+def run_divergent(mydata, rng, nperms=1000, n_subsamples=1000,
+                  n_seeds=N_MI_SEEDS, subsample_frac=0.5, n_jobs=1,
+                  pna_rule='literal', hyps=None):
+    """Observed D statistics, stratified permutation nulls and half-sample
+    replicates, per hypothesis row set.
+
+    For each row set in HYP_ROWSETS the respondents carrying an exclusion
+    flag are dropped first; the indicators and criterion sums (PERMED_COLS)
+    are then shuffled jointly against the HiTOP/BAARS predictors within
+    sample_type. The prereg says the indicators are shuffled "between
+    individuals" and does not mention strata; shuffling within sample is an
+    implementation choice (it keeps the between-sample association in the
+    null, which is why the nulls are not centred on zero). All permutation
+    and subsample index sets are drawn up front from ``rng`` in a fixed
+    order, so results do not depend on ``n_jobs``.
+
+    They DO depend on ``hyps``: one generator is consumed row set by row
+    set, and a row set with no requested hypothesis is skipped, so a call
+    restricted to some hypotheses draws different permutations and
+    half-samples from a full call with the same seed. To reproduce a
+    reported run, request every hypothesis (``hyps=None``). With 1000
+    permutations a two-sided p near .04 has a Monte Carlo standard error of
+    about .009, which is the size of these differences.
+
+    Returns (perm_res, sub_res, info):
+        perm_res : DataFrame, row 0 (pid = -1) observed, then one row per
+            permutation; columns for every hypothesis computed.
+        sub_res : DataFrame, one row per half-sample (column 'sid').
+        info : {hypothesis: dict(rowset, n, n_excluded)}.
+    """
+    import multiprocessing as mp
+    hyps_wanted = DH_NAMES if hyps is None else list(hyps)
+    perm_parts, sub_parts, info = [], [], {}
+    for name, rs_hyps, flags in HYP_ROWSETS:
+        rs_hyps = [h for h in rs_hyps if h in hyps_wanted]
+        if not rs_hyps:
+            continue
+        drop = _pna_mask(mydata, flags, pna_rule)
+        frame = (mydata.loc[~drop, ['sample_type'] + COLS_FOR_D]
+                 .reset_index(drop=True))
+        if frame[COLS_FOR_D].isna().any().any():
+            raise ValueError('missing values in the divergent-test columns')
+        for h in rs_hyps:
+            info[h] = dict(rowset=name, n=int(len(frame)),
+                           n_excluded=int(drop.sum()))
+        st = frame.sample_type.values
+        strata = [np.flatnonzero(st == v) for v in pd.unique(st)]
+        tasks = [('obs', -1, None)]
+        for pid in range(nperms):
+            ix = np.arange(len(frame))
+            for rows in strata:
+                ix[rows] = rng.permutation(rows)
+            tasks.append(('perm', pid, ix))
+        for sid in range(n_subsamples):
+            ix = np.sort(np.concatenate([
+                rng.choice(rows, size=int(round(subsample_frac * len(rows))),
+                           replace=False) for rows in strata]))
+            tasks.append(('sub', sid, ix))
+        _SHARED.update(frame=frame, hyps=rs_hyps, n_seeds=n_seeds)
+        if n_jobs and n_jobs > 1:
+            with mp.get_context('fork').Pool(int(n_jobs)) as pool:
+                res = pool.map(_divergent_task, tasks, chunksize=8)
+        else:
+            res = [_divergent_task(t) for t in tasks]
+        perm_parts.append(pd.DataFrame(res[:1 + nperms]).set_index('pid'))
+        sub_parts.append(pd.DataFrame(res[1 + nperms:])
+                         .rename(columns={'pid': 'sid'}).set_index('sid'))
+        print(f"row set {name!r}: n = {len(frame)} "
+              f"({int(drop.sum())} excluded) for {rs_hyps}")
+    perm_res = pd.concat(perm_parts, axis=1).reset_index()
+    sub_res = pd.concat(sub_parts, axis=1).reset_index()
+    return perm_res, sub_res, info
+
+
+def divergent_results_table(perm_res, sub_res, info, ci=95.0):
+    """Tidy one-row-per-hypothesis frame.
+
+    p_value is the equal-tail two-sided permutation p (the observed row is
+    counted in the reference set, so the smallest possible value is
+    2/(nperms+1)). ``supported`` = significant in the predicted direction
+    (2 * upper-tail p < .05); ``significant_unpredicted`` = significant in
+    the other direction (2 * lower-tail p < .05). Direction is judged by
+    tail, not by the sign of the statistic, because the permutation null is
+    not centred on zero. ci_lower/ci_upper are half-sample intervals:
+    observed + percentiles of (subsample - subsample mean)."""
+    lo, hi = (100 - ci) / 2, 100 - (100 - ci) / 2
     rows = []
     for dh in DH_NAMES:
+        if dh not in perm_res.columns:
+            continue
+        x = perm_res[dh].values
+        obs = float(x[0])
+        p_up = float((x >= obs).mean())
+        p_lo = float((x <= obs).mean())
+        dev = sub_res[dh].values - sub_res[dh].values.mean()
         rows.append(dict(
             hypothesis=dh.upper() if not dh.startswith('ex') else dh,
-            statistic=float(perm_res.loc[0, dh]),
-            p_value=float(pvals[dh]),
-            ci_lower=float(qs.loc[0.025, dh]),
-            ci_upper=float(qs.loc[0.975, dh]),
-            significant=bool(pvals[dh] < 0.05),
-            supported=bool(pvals[dh] < 0.05 and perm_res.loc[0, dh] > 0),
+            statistic=obs,
+            p_value=min(1.0, 2 * min(p_up, p_lo)),
+            p_upper_tail=p_up, p_lower_tail=p_lo,
+            ci_lower=obs + float(np.percentile(dev, lo)),
+            ci_upper=obs + float(np.percentile(dev, hi)),
+            significant=bool(2 * min(p_up, p_lo) < 0.05),
+            supported=bool(2 * p_up < 0.05),
+            significant_unpredicted=bool(2 * p_lo < 0.05),
+            perm_null_mean=float(x[1:].mean()),
+            perm_null_sd=float(x[1:].std(ddof=1)),
+            half_sample_sd=float(sub_res[dh].values.std(ddof=1)),
+            n=info[dh]['n'], n_excluded=info[dh]['n_excluded'],
         ))
     return pd.DataFrame(rows)
+
+
+def divergent_auc_table(mydata, pna_rule='literal'):
+    """Base-rate-free companion to the MI hypotheses: AUC of each predictor
+    for the predicted and the other indicator, pooled and within each
+    sample_type (pooled AUCs mix in the difference between samples). Same
+    respondents as the corresponding MI test."""
+    rows = []
+    for name, rs_hyps, flags in HYP_ROWSETS:
+        d = mydata.loc[~_pna_mask(mydata, flags, pna_rule)]
+        for dh in rs_hyps:
+            if dh not in MI_HYPS:
+                continue
+            feat, lab_a, lab_b = MI_HYPS[dh][:3]
+            subsets = [('pooled', d)] + [
+                (f'sample_type_{v}', d[d.sample_type == v])
+                for v in pd.unique(d.sample_type)]
+            for label, sub in subsets:
+                ya = sub[lab_a].astype(int).values
+                yb = sub[lab_b].astype(int).values
+                rows.append(dict(
+                    hypothesis=dh.upper() if not dh.startswith('ex') else dh,
+                    sample=label, n=int(len(sub)), predictor=feat,
+                    predicted_label=lab_a, other_label=lab_b,
+                    base_rate_predicted=float(ya.mean()),
+                    base_rate_other=float(yb.mean()),
+                    auc_predicted=float(roc_auc_score(ya, sub[feat].values)),
+                    auc_other=float(roc_auc_score(yb, sub[feat].values))))
+    out = pd.DataFrame(rows)
+    out['auc_difference'] = out.auc_predicted - out.auc_other
+    return out

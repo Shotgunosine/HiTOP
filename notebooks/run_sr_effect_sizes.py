@@ -53,22 +53,21 @@ def stamp(msg):
 def first_failing_level(row):
     """None means the cell passes strict. 'configural (nonconvergent)'
     marks a configural model that did not converge."""
-    if pd.isna(row['pconfig']):
+    # shared definition (hitop_cfa.ladder): a saturated 3-item configural
+    # model is 'not_testable', not a pass or a failure
+    from hitop_cfa.ladder import configural_status
+    from hitop_cfa.ladder import first_failing_level as _first
+    status = configural_status(row)
+    if status == 'nonconverged':
         return 'configural (nonconvergent)'
-    for level, col in zip(LEVELS, PCOLS):
-        p = row[col]
-        if pd.isna(p):
-            # ladder stopped earlier (previous level failed) -- shouldn't
-            # reach here because the failure returns first; mid-ladder
-            # non-convergence also lands here
-            return f'{level} (nonconvergent)'
-        if p < 0.05:
-            return level
-    return None
+    level = _first(row)
+    if level is not None and level != 'configural' and pd.isna(row[PCOLS[LEVELS.index(level)]]):
+        return f'{level} (nonconvergent)'
+    return level
 
 
 def main():
-    from hitop_cfa.effect_size import dif_effect_sizes
+    from hitop_cfa.effect_size import dif_effect_sizes, summary_row
     from hitop_cfa.efa import dimensionality_effect_sizes, polychoric_efa
 
     res = pd.read_csv(OUT_DIR / 'sr_cfa_res.csv')
@@ -119,20 +118,8 @@ def main():
         pi.insert(0, 'pair', pair)
         pi.insert(0, 'scale', r.scale)
         per_item_rows.append(pi)
-        summary_rows.append(dict(
-            base,
-            scale_max=summary['scale_max_points'],
-            alpha=summary['alpha'],
-            alpha_lo=summary['alpha_ci'][0], alpha_hi=summary['alpha_ci'][1],
-            real_gap_pts=summary['real_gap_points'],
-            net_bias_pts=summary['net_sum_bias_points'],
-            net_lo=summary['net_ci'][0], net_hi=summary['net_ci'][1],
-            gross_bias_pts=summary['gross_abs_bias_points'],
-            gross_lo=summary['gross_ci'][0], gross_hi=summary['gross_ci'][1],
-            max_dMACS=float(per_item['dMACS'].max()),
-            max_dMACS_item=per_item.loc[per_item['dMACS'].idxmax(), 'item'],
-            error='',
-        ))
+        summary_rows.append(dict(base, **summary_row(summary, per_item),
+                                 error=''))
         # incremental saves
         pd.concat(per_item_rows).to_csv(OUT_DIR / 'sr_dif_per_item.csv',
                                         index=False)

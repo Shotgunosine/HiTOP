@@ -129,9 +129,11 @@ import pandas as pd
 
 from .r_env import RRuntimeError, ro, set_seeds
 from .fit import (LEVEL_NAMES, check_secondary_criteria, extract_p,
-                  permute_measeq_with_retry, push_model_to_r)
+                  permute_measeq_with_retry, push_model_to_r,
+                  take_permute_usage)
 from .measeq import (LEVEL_NEW_PARAMS, WU_ESTABROOK_LEVELS,
-                     assert_level_adds_df, fit_is_converged, fit_measeq_level)
+                     assert_level_adds_df, fit_df, fit_is_converged,
+                     fit_measeq_level)
 
 _GE = dict(WU_ESTABROOK_LEVELS)
 
@@ -172,13 +174,26 @@ def screened_ladder_test(scalename, list_of_items, datasets, temp_path,
                         fail=dict(pair=pair, level='configural',
                                   reason='nonconverged', param_p=None,
                                   perm_p=None))
-        out = permute_measeq_with_retry(num_iter, cpus_to_use, con=fit_lo)
-        perm_p = extract_p(out)
-        ps['configural'] = perm_p
-        cfg_ok = perm_p >= 0.05 or check_secondary_criteria(fit_lo)[0]
-        records.append(dict(pair=pair, level='configural',
-                            status='pass' if cfg_ok else 'perm_fail',
-                            perm_p=perm_p, param_p=None))
+        if fit_df('fit_configural') == 0:
+            # saturated 3-item model: nothing to test (see measeq.fit_df);
+            # no permutation is run and the ladder continues
+            perm_p = float('nan')
+            ps['configural'] = perm_p
+            cfg_ok = True
+            records.append(dict(pair=pair, level='configural',
+                                status='not_testable', perm_p=None,
+                                param_p=None))
+        else:
+            out = permute_measeq_with_retry(num_iter, cpus_to_use, con=fit_lo)
+            perm_p = extract_p(out)
+            ps['configural'] = perm_p
+            cfg_primary = perm_p >= 0.05
+            cfg_ok = cfg_primary or check_secondary_criteria(fit_lo)[0]
+            records.append(dict(
+                pair=pair, level='configural',
+                status=('pass' if cfg_primary else
+                        'rescued' if cfg_ok else 'perm_fail'),
+                perm_p=perm_p, param_p=None))
         if not cfg_ok:
             pair_ps[pair] = [ps[n] for n in LEVEL_NAMES]
             return dict(passed=False, pair_ps=pair_ps, records=records,
@@ -356,6 +371,7 @@ def exhaustive_search_scale(whichscale, whichcfa, orig_items, datasets,
                 continue
             print(f"[{ci + 1}/{len(combos)}] testing {com}")
             t0 = time.time()
+            take_permute_usage()      # start this combination's record
             res = screened_ladder_test(
                 whichscale, com, datasets, temp_path, num_iter,
                 cpus_to_use, whichcfa=whichcfa, alpha_screen=alpha_screen,
@@ -363,7 +379,9 @@ def exhaustive_search_scale(whichscale, whichcfa, orig_items, datasets,
             rec = dict(status='success' if res['passed'] else 'failed',
                        pair_ps=res['pair_ps'], fail=res['fail'],
                        records=res['records'],
-                       seconds=round(time.time() - t0, 1))
+                       seconds=round(time.time() - t0, 1),
+                       # workers actually used / fallback fired
+                       **take_permute_usage())
             tested[key] = rec
             if progress_path is not None:
                 _save_progress(progress_path, state)

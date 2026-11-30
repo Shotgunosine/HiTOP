@@ -52,10 +52,11 @@ import pandas as pd
 
 from .r_env import localconverter, pandas2ri, ro, set_seeds
 from .fit import (check_secondary_criteria, extract_p,
-                  permute_measeq_with_retry, push_model_to_r)
+                  permute_measeq_with_retry, push_model_to_r,
+                  take_permute_usage)
 from .measeq import (WU_ESTABROOK_LEVELS, assert_level_adds_df,
-                     extract_item_mis_from_thresholds, fit_is_converged,
-                     fit_measeq_level)
+                     extract_item_mis_from_thresholds, fit_df,
+                     fit_is_converged, fit_measeq_level)
 from .stepwise_metric import (DEFAULT_CFI_TIE_TOLERANCE,
                               DEFAULT_TLI_TIE_TOLERANCE,
                               _mi_removal_step, _pick_by_cascade,
@@ -186,6 +187,7 @@ def cfa_test_scalar_with_mi(scalename, list_of_items, mydata_python, mydata_temp
               "configural failure")
         return {
             'config_p':              np.nan,
+            'config_status':         'nonconverged',
             'config_passed':         False,
             'config_passed_primary': False,
             'config_cfi':            np.nan,
@@ -207,7 +209,15 @@ def cfa_test_scalar_with_mi(scalename, list_of_items, mydata_python, mydata_temp
         config_p = np.nan
         config_passed_primary = True
         config_passed = True
+        config_status = 'assumed'
         # fit indices are cheap (no permutations) -- keep them for the record
+        _, cfi, tli, rmsea = check_secondary_criteria(fit_config)
+    elif fit_df('fit_config') == 0:
+        # saturated 3-item model: nothing to test (see measeq.fit_df)
+        config_p = np.nan
+        config_passed_primary = False
+        config_passed = True
+        config_status = 'not_testable'
         _, cfi, tli, rmsea = check_secondary_criteria(fit_config)
     else:
         out_config = permute_measeq_with_retry(num_iter, cpus_to_use,
@@ -216,9 +226,12 @@ def cfa_test_scalar_with_mi(scalename, list_of_items, mydata_python, mydata_temp
         config_passed_primary = (config_p >= 0.05)
         config_passed_secondary, cfi, tli, rmsea = check_secondary_criteria(fit_config)
         config_passed = config_passed_primary or config_passed_secondary
+        config_status = ('pass' if config_passed_primary else
+                         'rescued' if config_passed_secondary else 'fail')
 
     result = {
         'config_p':              config_p,
+        'config_status':         config_status,
         'config_passed':         config_passed,
         'config_passed_primary': config_passed_primary,
         'config_cfi':            cfi,
@@ -415,6 +428,7 @@ def _build_history_row_scalar(iteration, phase, items, candidate_dropped,
 
     for name, r in pair_results.items():
         row[f'{name}_config_p']              = r['config_p']
+        row[f'{name}_config_status']         = r.get('config_status')
         row[f'{name}_config_passed']         = r['config_passed']
         row[f'{name}_config_passed_primary'] = r['config_passed_primary']
         row[f'{name}_config_cfi']            = r['config_cfi']
@@ -471,6 +485,9 @@ def _build_history_row_scalar(iteration, phase, items, candidate_dropped,
     row['cfi_tied_count']        = cfi_tied_count
     row['tli_tied_count']        = tli_tied_count
     row['mis_used']              = mis_used
+    # workers actually used by the permutation tests since the previous
+    # history row, and whether a fallback fired (fit.take_permute_usage)
+    row.update(take_permute_usage())
     return row
 
 

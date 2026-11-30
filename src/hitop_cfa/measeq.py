@@ -170,7 +170,43 @@ def fit_is_converged(r_fit_name):
     a 3-item insomnia subset's configural model on the val_en pair does
     not converge (caught by the overnight dress rehearsal).
     """
-    return bool(ro.r(f'lavaan::lavInspect({r_fit_name}, "converged")')[0])
+    converged = bool(ro.r(f'lavaan::lavInspect({r_fit_name}, "converged")')[0])
+    if converged and fit_is_degenerate(r_fit_name):
+        # lavaan reports these as converged and its post.check passes, but a
+        # loading has run off to infinity (observed: ~1e9 on 3-item subsets,
+        # chi-square > 0 on 0 df, robust fit indices NaN). Such a fit cannot
+        # certify an invariance level.
+        print(f"  [WARN] {r_fit_name} converged to a DEGENERATE solution "
+              f"(|loading| > {DEGENERATE_LOADING_BOUND:g}); treated as not "
+              f"converged")
+        return False
+    return converged
+
+
+# Largest absolute loading among the 413 baseline and core fits behind the
+# reported results is 3.95 (audit, review_checks/audit/f7_scan.py); the two
+# known degenerate fits have a loading near 1e9. A bound of 10 separates them.
+DEGENERATE_LOADING_BOUND = 10.0
+
+
+def fit_is_degenerate(r_fit_name, bound=DEGENERATE_LOADING_BOUND):
+    """True if any loading estimate of the fit stored in the R global
+    ``r_fit_name`` is non-finite or larger than ``bound`` in absolute value."""
+    return bool(ro.r(
+        f'local({{pt <- lavaan::parameterTable({r_fit_name}); '
+        f'est <- pt$est[pt$op == "=~"]; '
+        f'any(!is.finite(est)) || max(abs(est)) > {bound}}})')[0])
+
+
+def fit_df(r_fit_name):
+    """Model degrees of freedom of the fit stored in ``r_fit_name``.
+
+    A one-factor model on three ordinal items is saturated (df = 0): its
+    chi-square is zero up to optimiser precision, so a permutation test of
+    configural invariance compares floating-point residue. Callers skip the
+    configural permutation when this returns 0 and record the level as
+    'not_testable' (the ladder continues; later levels are real tests)."""
+    return int(round(float(ro.r(f'lavaan::fitMeasures({r_fit_name}, "df")')[0])))
 
 
 def extract_item_mis_from_thresholds(item_list, r_out_name="out_thresholds"):
