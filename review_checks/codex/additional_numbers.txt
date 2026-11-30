@@ -1,0 +1,59 @@
+ICC loss combined __invcore n 9 max/median 0.06829999999999992 0.018900000000000028 range 0.6972 0.8847
+ICC loss combined __3way_invcore n 9 max/median 0.06799999999999995 0.021700000000000053 range 0.7466 0.8819
+ICC loss combined __enval_invcore n 9 max/median 0.09130000000000005 0.030299999999999994 range 0.6846 0.873
+ICC loss gp __invcore n 9 max/median 0.09550000000000003 0.01660000000000006 range 0.688 0.8811
+ICC loss gp __3way_invcore n 9 max/median 0.0736 0.02739999999999998 range 0.7593 0.8763
+ICC loss gp __enval_invcore n 9 max/median 0.11009999999999998 0.03970000000000007 range 0.7179 0.8558
+gap groups {('combined', '14'): 601, ('combined', '7'): 288, ('combined', 'all'): 653, ('en', '14'): 243, ('en', '7'): 145, ('en', 'all'): 255, ('gp', '14'): 358, ('gp', '7'): 143, ('gp', 'all'): 398}
+gap change gp 7 -0.0645 0.047700000000000076 0.009699999999999986
+gap change gp 14 -0.014100000000000001 0.01770000000000005 -0.00019999999999997797
+ICC loss en __invcore n 9 max/median 0.05510000000000004 0.025599999999999956 range 0.6602 0.8282
+ICC loss en __3way_invcore n 9 max/median 0.15779999999999994 0.02290000000000003 range 0.6318 0.8377
+ICC loss en __enval_invcore n 9 max/median 0.0907 0.017299999999999982 range 0.6421 0.8075
+gap groups {('combined', '14'): 601, ('combined', '7'): 288, ('combined', 'all'): 653, ('en', '14'): 243, ('en', '7'): 145, ('en', 'all'): 255, ('gp', '14'): 358, ('gp', '7'): 143, ('gp', 'all'): 398}
+gap change en 7 -0.0232 0.053300000000000014 0.014350000000000085
+gap change en 14 -0.010000000000000009 0.0363 0.007199999999999984
+demographics gp 497 398 age 51.118712273641904 means {'phq_sum': 5.989939637826962, 'hitop_sum': 123.0}
+dates []
+demographics en 305 255 age 41.009836065573836 means {'phq_sum': 13.357377049180329, 'hitop_sum': 172.77704918032788}
+dates []
+validation age not in saved finaldata
+dimension n moderate 22 ranges {'omega_h': {'min': 0.703, 'max': 0.856}, 'attenuation': {'min': 0.838, 'max': 0.925}, 'n_inflation': {'min': 1.168, 'max': 1.423}, 'attenuation_vs_unidim': {'min': 0.878, 'max': 0.948}, 'n_inflation_vs_unidim': {'min': 1.114, 'max': 1.298}}
+nonconverged                   scale    pair      group
+   anhedonic_depression  val_gp     genpop
+             hyposomnia  val_gp validation
+             hyposomnia  val_gp     genpop
+baars_hyperactivity_sum en1_en2      en_t1
+baars_hyperactivity_sum en1_en2      en_t2
+baars_hyperactivity_sum gp1_en2      en_t2
+          baars_sct_sum gp1_en2      en_t2
+          baars_sct_sum gp2_en1      en_t1
+core dimension reasons {'2-factor EFA not identified': 36, '2-factor EFA did not converge': 10}
+scalar residual strict groups                size  median   max
+passes_strict                    
+False             5    0.89  1.94
+True             23    0.27  0.75
+metric same scalar rows 1.41 2.69
+scalar flags core_set                 scale   pair
+  triple separation_insecurity val_gp
+  triple separation_insecurity val_en
+   gp_en  anhedonic_depression  gp_en
+   gp_en            well_being  gp_en
+rounded-value verdict diagnostic (see REVIEW for DMI equality) conv 0
+rounded-value verdict diagnostic (see REVIEW for DMI equality) lrt 0
+rounded-value verdict diagnostic (see REVIEW for DMI equality) rmsea_d_05 0
+rounded-value verdict diagnostic (see REVIEW for DMI equality) rmsea_d_08 0
+rounded-value verdict diagnostic (see REVIEW for DMI equality) dmi05 1
+                       raw       saved
+pair  scale                           
+gp_en social_anxiety  pass  thresholds
+rounded-value verdict diagnostic (see REVIEW for DMI equality) dmi05_cfi 1
+                       raw       saved
+pair  scale                           
+gp_en social_anxiety  pass  thresholds
+rounded-value verdict diagnostic (see REVIEW for DMI equality) dmi05_rmsea 0
+rounded-value verdict diagnostic (see REVIEW for DMI equality) dmi01 0
+tested cells 37 zero-floor cells 6
+rank recomputation mismatches []
+success counts 21 p<.1 including config 16 testable only 15
+successes [('insomnia', ('hitop160', 'hitop254', 'hitop268'), 0.084, 0.084), ('situational_phobia', ('hitop16', 'hitop165', 'hitop247'), 0.076, 0.076), ('phq_sum', ('phq_1', 'phq_2', 'phq_4', 'phq_6', 'phq_8'), 0.064, 0.064), ('baars_sct_sum', ('sct_1', 'sct_3', 'sct_4', 'sct_5', 'sct_6', 'sct_8'), 0.05, 0.05), ('baars_sct_sum', ('sct_1', 'sct_3', 'sct_4', 'sct_5', 'sct_7', 'sct_9'), 0.131, 0.131), ('separation_insecurity', ('hitop40', 'hitop50', 'hitop69', 'hitop81', 'hitop136', 'hitop151', 'hitop197'), 0.072, 0.072), ('panic', ('hitop15', 'hitop104', 'hitop215'), 0.14, 0.14), ('panic', ('hitop104', 'hitop126', 'hitop215'), 0.33, 0.513), ('panic', ('hitop104', 'hitop211', 'hitop215'), 0.04, 0.267), ('panic', ('hitop126', 'hitop211', 'hitop215'), 0.087, 0.087), ('baars_inattention_sum', ('inattention_1', 'inattention_2', 'inattention_3', 'inattention_5', 'inattention_6', 'inattention_7'), 0.064, 0.064), ('baars_inattention_sum', ('inattention_1', 'inattention_2', 'inattention_4', 'inattention_5', 'inattention_6', 'inattention_7'), 0.06, 0.06), ('baars_inattention_sum', ('inattention_1', 'inattention_2', 'inattention_4', 'inattention_5', 'inattention_6', 'inattention_9'), 0.053, 0.053), ('baars_inattention_sum', ('inattention_1', 'inattention_3', 'inattention_4', 'inattention_6', 'inattention_8', 'inattention_9'), 0.063, 0.063), ('baars_inattention_sum', ('inattention_1', 'inattention_4', 'inattention_5', 'inattention_6', 'inattention_8', 'inattention_9'), 0.053, 0.053), ('baars_inattention_sum', ('inattention_2', 'inattention_4', 'inattention_5', 'inattention_6', 'inattention_7', 'inattention_8'), 0.079, 0.079), ('baars_inattention_sum', ('inattention_3', 'inattention_4', 'inattention_5', 'inattention_6', 'inattention_7', 'inattention_8'), 0.107, 0.107), ('baars_inattention_sum', ('inattention_3', 'inattention_4', 'inattention_5', 'inattention_6', 'inattention_8', 'inattention_9'), 0.114, 0.114), ('well_being', ('hitop54', 'hitop244', 'hitop250'), 0.059, 0.059), ('well_being', ('hitop106', 'hitop244', 'hitop250'), 0.056, 0.056), ('social_anxiety', ('hitop114', 'hitop117', 'hitop129', 'hitop204'), 0.059, 0.059)]

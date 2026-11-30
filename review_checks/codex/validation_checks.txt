@@ -1,0 +1,395 @@
+ICC sample gp n 398 unique caseids 398 mean hitop 121.05778894472361
+gap gp {'count': 398.0, 'mean': 9.515075376884422, 'std': 3.5443962042557122, 'min': 6.0, '25%': 7.0, '50%': 8.0, '75%': 10.0, 'max': 28.0} over7 255 over14 40
+ICC sample en n 255 unique caseids 255 mean hitop 176.34117647058824
+gap en {'count': 255.0, 'mean': 8.47843137254902, 'std': 2.639517502846076, 'min': 6.0, '25%': 7.0, '50%': 7.0, '75%': 9.0, 'max': 20.0} over7 110 over14 12
+ICC sample combined n 653 unique caseids 653 mean hitop 142.64624808575803
+ICC independently recomputed 354 mismatches []
+between sample ID overlap 0
+score reconstruction gp grid1st_full errors []
+score reconstruction gp gridall_full errors []
+score reconstruction en grid1st_full errors []
+score reconstruction en gridall_full errors []
+
+ --- CONV ANALYSIS START --- 
+
+
+-----> HYPOTHESIS C1 <-----
+
+p-val = 5.61e-284 and r = 0.90(0.88, 0.91); significant=True, supported=True
+
+-----> HYPOTHESIS C2 <-----
+
+p-val = 1.54e-63 and r = -0.55(-0.59, -0.5); significant=True, supported=True
+
+-----> HYPOTHESIS C3 <-----
+
+p-val = 1.15e-290 and r = 0.90(0.89, 0.91); significant=True, supported=True
+
+-----> HYPOTHESIS C4 <-----
+
+p-val = 1.46e-147 and r = 0.75(0.72, 0.78); significant=True, supported=True
+
+-----> HYPOTHESIS C5 <-----
+
+p-val = 1.44e-188 and r = 0.81(0.79, 0.83); significant=True, supported=True
+
+-----> HYPOTHESIS C6 <-----
+
+p-val = 3.58e-122 and r = 0.71(0.67, 0.74); significant=True, supported=True
+
+-----> HYPOTHESIS C7 <-----
+
+C7: excluded 20 of 802 respondents (prefer not to answer; rule = literal)
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  782
+Model:                                  GLM   Df Residuals:                      780
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -364.09
+Date:                      Mon, 30 Nov 2026   Deviance:                       728.18
+Time:                              10:35:26   Pearson chi2:                     804.
+No. Iterations:                           5   Pseudo R-squ. (CS):             0.3656
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -5.3906      0.378    -14.252      0.000      -6.132      -4.649
+hitop_sum_new     0.0385      0.003     14.506      0.000       0.033       0.044
+=================================================================================
+C7 p-val = 0.000000; significant=True
+some exploratory C7 tests
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  487
+Model:                                  GLM   Df Residuals:                      485
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -218.24
+Date:                      Mon, 30 Nov 2026   Deviance:                       436.48
+Time:                              10:35:26   Pearson chi2:                     435.
+No. Iterations:                           5   Pseudo R-squ. (CS):             0.2224
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -5.0209      0.452    -11.119      0.000      -5.906      -4.136
+hitop_sum_new     0.0302      0.003      9.545      0.000       0.024       0.036
+=================================================================================
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  295
+Model:                                  GLM   Df Residuals:                      293
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -86.014
+Date:                      Mon, 30 Nov 2026   Deviance:                       172.03
+Time:                              10:35:27   Pearson chi2:                     325.
+No. Iterations:                           6   Pseudo R-squ. (CS):            0.09831
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -2.7558      0.928     -2.970      0.003      -4.574      -0.937
+hitop_sum_new     0.0308      0.006      4.940      0.000       0.019       0.043
+=================================================================================
+
+ --- CONV ANALYSIS DONE ---
+convergent rerun max error full_scale 0.0
+AUC rerun max error full_scale 0.0
+observed divergent errors full_scale all {'d1': np.float64(5.551115123125783e-17)}
+observed divergent errors full_scale moodanx_attn {'d2': np.float64(5.551115123125783e-17), 'd3': np.float64(-5.551115123125783e-17)}
+observed divergent errors full_scale moodanx {'d4': np.float64(6.245004513516506e-17), 'd5': np.float64(-7.806255641895632e-17), 'exd4': np.float64(7.632783294297951e-17), 'exd5': np.float64(1.3877787807814457e-17)}
+
+ --- CONV ANALYSIS START --- 
+
+
+-----> HYPOTHESIS C1 <-----
+
+p-val = 5.44e-182 and r = 0.80(0.78, 0.83); significant=True, supported=True
+
+-----> HYPOTHESIS C2 <-----
+
+p-val = 1.14e-59 and r = -0.53(-0.58, -0.48); significant=True, supported=True
+
+-----> HYPOTHESIS C3 <-----
+
+p-val = 1.51e-278 and r = 0.89(0.88, 0.91); significant=True, supported=True
+
+-----> HYPOTHESIS C4 <-----
+
+p-val = 7.48e-161 and r = 0.77(0.74, 0.8); significant=True, supported=True
+
+-----> HYPOTHESIS C5 <-----
+
+p-val = 1.44e-188 and r = 0.81(0.79, 0.83); significant=True, supported=True
+
+-----> HYPOTHESIS C6 <-----
+
+p-val = 7.79e-141 and r = 0.74(0.71, 0.77); significant=True, supported=True
+
+-----> HYPOTHESIS C7 <-----
+
+C7: excluded 20 of 802 respondents (prefer not to answer; rule = literal)
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  782
+Model:                                  GLM   Df Residuals:                      780
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -366.22
+Date:                      Mon, 30 Nov 2026   Deviance:                       732.44
+Time:                              10:35:27   Pearson chi2:                     802.
+No. Iterations:                           5   Pseudo R-squ. (CS):             0.3622
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -5.2763      0.371    -14.211      0.000      -6.004      -4.549
+hitop_sum_new     0.0518      0.004     14.450      0.000       0.045       0.059
+=================================================================================
+C7 p-val = 0.000000; significant=True
+some exploratory C7 tests
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  487
+Model:                                  GLM   Df Residuals:                      485
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -219.42
+Date:                      Mon, 30 Nov 2026   Deviance:                       438.84
+Time:                              10:35:27   Pearson chi2:                     436.
+No. Iterations:                           5   Pseudo R-squ. (CS):             0.2186
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -4.9276      0.444    -11.099      0.000      -5.798      -4.057
+hitop_sum_new     0.0406      0.004      9.483      0.000       0.032       0.049
+=================================================================================
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  295
+Model:                                  GLM   Df Residuals:                      293
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -86.287
+Date:                      Mon, 30 Nov 2026   Deviance:                       172.57
+Time:                              10:35:27   Pearson chi2:                     321.
+No. Iterations:                           6   Pseudo R-squ. (CS):            0.09664
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -2.6325      0.913     -2.883      0.004      -4.422      -0.843
+hitop_sum_new     0.0413      0.008      4.887      0.000       0.025       0.058
+=================================================================================
+
+ --- CONV ANALYSIS DONE ---
+convergent rerun max error gp_en 1.7763568394002505e-15
+AUC rerun max error gp_en 0.0
+observed divergent errors gp_en all {'d1': np.float64(1.3877787807814457e-17)}
+observed divergent errors gp_en moodanx_attn {'d2': np.float64(0.0), 'd3': np.float64(-1.3877787807814457e-17)}
+observed divergent errors gp_en moodanx {'d4': np.float64(6.245004513516506e-17), 'd5': np.float64(5.898059818321144e-17), 'exd4': np.float64(2.7755575615628914e-17), 'exd5': np.float64(4.163336342344337e-17)}
+core seed noise d4 1 mean/SD 0.04241838411194218 0.013404935257554887
+core seed noise d4 20 mean/SD 0.04171647136712589 0.0027113850383735497
+core seed noise d5 1 mean/SD 0.01580404617720506 0.011422003139334889
+core seed noise d5 20 mean/SD 0.014143373936541017 0.0028558904143572896
+row set 'all': n = 802 (0 excluded) for ['d1']
+row set 'moodanx_attn': n = 779 (23 excluded) for ['d2', 'd3']
+row set 'moodanx': n = 782 (20 excluded) for ['d4', 'd5', 'exd4', 'exd5']
+FULL SEEDED GP_EN RERUN
+ hypothesis  statistic  p_value  p_upper_tail  p_lower_tail  ci_lower  ci_upper  significant  supported  significant_unpredicted  perm_null_mean  perm_null_sd  half_sample_sd   n  n_excluded
+        D1   0.100949 0.003996      0.001998      0.999001  0.075262  0.125848         True       True                    False        0.031003      0.017889        0.012752 802           0
+        D2   0.159596 0.001998      0.000999      1.000000  0.104900  0.213755         True       True                    False        0.034281      0.017423        0.028272 779          23
+        D3  -0.085083 0.001998      1.000000      0.000999 -0.136998 -0.034652         True      False                     True       -0.029142      0.011714        0.026566 779          23
+        D4   0.043682 0.003996      0.001998      0.999001 -0.005720  0.094361         True       True                    False        0.008867      0.012159        0.025878 782          20
+        D5   0.016213 0.035964      0.017982      0.983017 -0.029129  0.059769         True       True                    False       -0.009824      0.012417        0.023227 782          20
+      exd4   0.024726 0.031968      0.015984      0.985015 -0.012425  0.062359         True       True                    False        0.006212      0.008230        0.019782 782          20
+      exd5   0.029278 0.001998      0.000999      1.000000 -0.007177  0.065470         True       True                    False       -0.007748      0.008594        0.019005 782          20
+
+WARNING: no invariant core for ['appetite_loss', 'cognitive_problems', 'indecisiveness', 'shame_guilt'] -- the full scale is used; per the prereg, hypotheses involving these scales should be tested in the enriched sample only.
+
+ --- CONV ANALYSIS START --- 
+
+
+-----> HYPOTHESIS C1 <-----
+
+p-val = 1.1e-266 and r = 0.88(0.87, 0.9); significant=True, supported=True
+
+-----> HYPOTHESIS C2 <-----
+
+p-val = 1.87e-60 and r = -0.53(-0.58, -0.48); significant=True, supported=True
+
+-----> HYPOTHESIS C3 <-----
+
+p-val = 5.44e-264 and r = 0.88(0.87, 0.9); significant=True, supported=True
+
+-----> HYPOTHESIS C4 <-----
+
+p-val = 3.89e-141 and r = 0.74(0.71, 0.77); significant=True, supported=True
+
+-----> HYPOTHESIS C5 <-----
+
+p-val = 1.44e-188 and r = 0.81(0.79, 0.83); significant=True, supported=True
+
+-----> HYPOTHESIS C6 <-----
+
+p-val = 7.79e-141 and r = 0.74(0.71, 0.77); significant=True, supported=True
+
+-----> HYPOTHESIS C7 <-----
+
+C7: excluded 20 of 802 respondents (prefer not to answer; rule = literal)
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  782
+Model:                                  GLM   Df Residuals:                      780
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -368.34
+Date:                      Mon, 30 Nov 2026   Deviance:                       736.67
+Time:                              10:37:22   Pearson chi2:                     809.
+No. Iterations:                           5   Pseudo R-squ. (CS):             0.3587
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -5.3127      0.375    -14.181      0.000      -6.047      -4.578
+hitop_sum_new     0.0530      0.004     14.418      0.000       0.046       0.060
+=================================================================================
+C7 p-val = 0.000000; significant=True
+some exploratory C7 tests
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  487
+Model:                                  GLM   Df Residuals:                      485
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -220.09
+Date:                      Mon, 30 Nov 2026   Deviance:                       440.19
+Time:                              10:37:22   Pearson chi2:                     438.
+No. Iterations:                           5   Pseudo R-squ. (CS):             0.2164
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -4.9658      0.450    -11.047      0.000      -5.847      -4.085
+hitop_sum_new     0.0416      0.004      9.441      0.000       0.033       0.050
+=================================================================================
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  295
+Model:                                  GLM   Df Residuals:                      293
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -86.887
+Date:                      Mon, 30 Nov 2026   Deviance:                       173.77
+Time:                              10:37:22   Pearson chi2:                     314.
+No. Iterations:                           6   Pseudo R-squ. (CS):            0.09296
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -2.5507      0.911     -2.799      0.005      -4.337      -0.765
+hitop_sum_new     0.0412      0.009      4.826      0.000       0.024       0.058
+=================================================================================
+
+ --- CONV ANALYSIS DONE ---
+convergent rerun max error triple 1.7763568394002505e-15
+AUC rerun max error triple 0.0
+observed divergent errors triple all {'d1': np.float64(2.7755575615628914e-17)}
+observed divergent errors triple moodanx_attn {'d2': np.float64(5.551115123125783e-17), 'd3': np.float64(-5.551115123125783e-17)}
+observed divergent errors triple moodanx {'d4': np.float64(6.938893903907228e-18), 'd5': np.float64(6.483528991463317e-17), 'exd4': np.float64(3.469446951953614e-17), 'exd5': np.float64(4.163336342344337e-17)}
+
+WARNING: no invariant core for ['cognitive_problems', 'indecisiveness'] -- the full scale is used; per the prereg, hypotheses involving these scales should be tested in the enriched sample only.
+
+ --- CONV ANALYSIS START --- 
+
+
+-----> HYPOTHESIS C1 <-----
+
+p-val = 4.34e-166 and r = 0.78(0.75, 0.81); significant=True, supported=True
+
+-----> HYPOTHESIS C2 <-----
+
+p-val = 9.65e-51 and r = -0.49(-0.55, -0.44); significant=True, supported=True
+
+-----> HYPOTHESIS C3 <-----
+
+p-val = 4.08e-244 and r = 0.87(0.85, 0.88); significant=True, supported=True
+
+-----> HYPOTHESIS C4 <-----
+
+p-val = 1.46e-147 and r = 0.75(0.72, 0.78); significant=True, supported=True
+
+-----> HYPOTHESIS C5 <-----
+
+p-val = 1.44e-188 and r = 0.81(0.79, 0.83); significant=True, supported=True
+
+-----> HYPOTHESIS C6 <-----
+
+p-val = 7.79e-141 and r = 0.74(0.71, 0.77); significant=True, supported=True
+
+-----> HYPOTHESIS C7 <-----
+
+C7: excluded 20 of 802 respondents (prefer not to answer; rule = literal)
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  782
+Model:                                  GLM   Df Residuals:                      780
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -370.95
+Date:                      Mon, 30 Nov 2026   Deviance:                       741.91
+Time:                              10:37:23   Pearson chi2:                     818.
+No. Iterations:                           5   Pseudo R-squ. (CS):             0.3544
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -5.3923      0.382    -14.115      0.000      -6.141      -4.643
+hitop_sum_new     0.0566      0.004     14.326      0.000       0.049       0.064
+=================================================================================
+C7 p-val = 0.000000; significant=True
+some exploratory C7 tests
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  487
+Model:                                  GLM   Df Residuals:                      485
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -221.08
+Date:                      Mon, 30 Nov 2026   Deviance:                       442.15
+Time:                              10:37:23   Pearson chi2:                     436.
+No. Iterations:                           5   Pseudo R-squ. (CS):             0.2132
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -5.0281      0.459    -10.949      0.000      -5.928      -4.128
+hitop_sum_new     0.0444      0.005      9.348      0.000       0.035       0.054
+=================================================================================
+                    Generalized Linear Model Regression Results                     
+====================================================================================
+Dep. Variable:     moodanxiety_bothered_int   No. Observations:                  295
+Model:                                  GLM   Df Residuals:                      293
+Model Family:                      Binomial   Df Model:                            1
+Link Function:                        Logit   Scale:                          1.0000
+Method:                                IRLS   Log-Likelihood:                -87.441
+Date:                      Mon, 30 Nov 2026   Deviance:                       174.88
+Time:                              10:37:23   Pearson chi2:                     306.
+No. Iterations:                           6   Pseudo R-squ. (CS):            0.08954
+Covariance Type:                  nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -2.5162      0.920     -2.734      0.006      -4.320      -0.712
+hitop_sum_new     0.0431      0.009      4.751      0.000       0.025       0.061
+=================================================================================
+
+ --- CONV ANALYSIS DONE ---
+convergent rerun max error en_val 0.0
+AUC rerun max error en_val 0.0
+observed divergent errors en_val all {'d1': np.float64(0.0)}
+observed divergent errors en_val moodanx_attn {'d2': np.float64(5.551115123125783e-17), 'd3': np.float64(-5.551115123125783e-17)}
+observed divergent errors en_val moodanx {'d4': np.float64(0.0), 'd5': np.float64(-2.7321894746634712e-17), 'exd4': np.float64(3.469446951953614e-17), 'exd5': np.float64(4.163336342344337e-17)}

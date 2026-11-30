@@ -1,0 +1,19 @@
+DMI cutoffs recomputed from saved nulls 192 mismatches []
+ordinal loading only at t=1 2.3185946141203635 2.8172447160887337 expected bias over N(1,1) 0.2156363710290585 RMS difference over N(0,1) 0.36177268096424986
+audit noise shape/columns (2900, 8) ['d1', 'd2', 'd3', 'd4', 'd5', 'exd4', 'exd5', 'kind']
+      d1       d2        d3       d4        d5      exd4     exd5 kind
+0.104903 0.189378 -0.091015 0.029281  0.007978 -0.009453 0.058454 seed
+0.104903 0.197130 -0.084633 0.014882 -0.003161  0.004783 0.039891 seed
+0.104903 0.198927 -0.098453 0.043819  0.004386  0.019430 0.040567 seed
+0.104903 0.180237 -0.079384 0.049241  0.005367  0.024781 0.033912 seed
+0.104903 0.175114 -0.069030 0.031383  0.012840  0.029794 0.061732 seed
+crosswalk columns ['our_subscale', 'htid', 'our_text', 'match', 'sr_item_num', 'sr_original_id', 'sr_spectrum', 'sr_scale', 'sr_subscale', 'sr_text', 'note']
+{'our_subscale': 14, 'htid': 83, 'our_text': 83, 'match': 4, 'sr_original_id': 405, 'sr_spectrum': 6, 'sr_scale': 76, 'sr_subscale': 17, 'sr_text': 405, 'note': 1}
+{'anhedonic_depression': 10, 'social_anxiety': 10, 'well_being': 10, 'separation_insecurity': 8, 'anxious_worry': 7}
+small calibration review_checks/sim_val_gp.csv (100, 10) ['perm_configural', 'perm_thresholds', 'perm_metric', 'perm_scalar', 'perm_strict', 'param_configural', 'param_thresholds', 'param_metric', 'param_scalar', 'param_strict']
+[{'perm_configural': 0.51, 'perm_thresholds': 0.63, 'perm_metric': 0.0, 'perm_scalar': 0.1, 'perm_strict': 0.8, 'param_configural': 0.848427427839845, 'param_thresholds': 0.67923015434319, 'param_metric': 0.0002386268712735, 'param_scalar': 0.0826732360330944, 'param_strict': 0.785269149040764}]
+small calibration review_checks/sim_control.csv (100, 10) ['perm_configural', 'perm_thresholds', 'perm_metric', 'perm_scalar', 'perm_strict', 'param_configural', 'param_thresholds', 'param_metric', 'param_scalar', 'param_strict']
+[{'perm_configural': 0.41, 'perm_thresholds': 0.38, 'perm_metric': 0.05, 'perm_scalar': 0.69, 'perm_strict': 0.55, 'param_configural': 0.245812692787975, 'param_thresholds': 0.41258785975889, 'param_metric': 0.0531547648336599, 'param_scalar': 0.805985445723135, 'param_strict': 0.570823204861598}]
+small calibration review_checks/sim_gp_en.csv (100, 10) ['perm_configural', 'perm_thresholds', 'perm_metric', 'perm_scalar', 'perm_strict', 'param_configural', 'param_thresholds', 'param_metric', 'param_scalar', 'param_strict']
+[{'perm_configural': 0.08, 'perm_thresholds': 0.11, 'perm_metric': 0.48, 'perm_scalar': 0.9, 'perm_strict': 0.59, 'param_configural': 0.0521366201298332, 'param_thresholds': 0.104669098959209, 'param_metric': 0.511642871309459, 'param_scalar': 0.934023559066698, 'param_strict': 0.633142767352123}]
+SR ICC independently recomputed 21 mismatches []

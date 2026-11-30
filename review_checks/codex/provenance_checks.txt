@@ -1,0 +1,12 @@
+R package versions ['0.7.2', '0.5.8.903']
+backup comparisons _backup_pre_n_fixes_20261124 n 53 different shared columns ['practical_significance/cells_effects_and_rules.csv', 'practical_significance/dif_all_cells.csv', 'practical_significance/spearman_severity_vs_effect.csv']
+backup comparisons _backup_pre_review_fixes_20261113 n 53 different shared columns ['cfa_sr_subsets/sr_dif_per_item.csv', 'cfa_sr_subsets/sr_dif_summary.csv', 'practical_significance/cells_effects_and_rules.csv', 'practical_significance/dif_all_items.csv', 'practical_significance/dif_all_cells.csv', 'practical_significance/spearman_severity_vs_effect.csv', 'core_effects/convdiv_en_val.csv', 'core_effects/convdiv_full_scale.csv', 'core_effects/convdiv_triple.csv', 'core_effects/convdiv_gp_en.csv', 'core_effects/dif_cores_summary.csv', 'core_effects/dif_cores_per_item.csv', 'core_effects/dif_full_vs_core.csv', 'effect_sizes/gp_pairwise_dif_per_item.csv', 'effect_sizes/pairwise_dif_summary.csv']
+validation age 496 31.681451612903224
+wave paired rows gp 398 unique 398
+wave dependence gp phq_sum Pearson 0.8852326351427562 SE_independent 0.4082499134203246 SE_paired 0.13856483065321668 ratio 2.9462736792284843
+wave dependence gp gad_sum Pearson 0.8598620961444408 SE_independent 0.38859797573251437 SE_paired 0.14547220733167243 ratio 2.6712867210883946
+wave dependence gp baars_sum Pearson 0.891955203441161 SE_independent 0.7093619076843746 SE_paired 0.23317948629128404 ratio 3.042128271945205
+wave paired rows en 255 unique 255
+wave dependence en phq_sum Pearson 0.8293401160824047 SE_independent 0.4853068509596246 SE_paired 0.2006621859161665 ratio 2.4185266832604833
+wave dependence en gad_sum Pearson 0.7561523302439352 SE_independent 0.45787851887200676 SE_paired 0.2263494646979414 ratio 2.02288315319427
+wave dependence en baars_sum Pearson 0.8248873406876458 SE_independent 0.9066154539339442 SE_paired 0.37979146196401503 ratio 2.3871401669894445

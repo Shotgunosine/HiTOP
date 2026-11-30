@@ -1,0 +1,17 @@
+Sandbox detectCores: [NA_integer_]
+R[write to console]: No AFIs were selected, so only chi-squared will be permuted.
+
+
+['1', '16', '1', 'none', 'TRUE']
+R[write to console]: Your RNGkind() was changed from Mersenne-Twister to L'Ecuyer-CMRG, which is required for reproducibility  in parallel jobs.  Your RNGkind() has been returned to Mersenne-Twister but the seed has not been set.  The state of your previous RNG is saved in the slot  named 'oldSeed', if you want to restore it using  the syntax:
+.Random.seed[-1] <- permuteMeasEqObject@oldSeed[-1]
+
+R[write to console]: No AFIs were selected, so only chi-squared will be permuted.
+
+
+['2', '16', '2', 'multicore', 'FALSE']
+R[write to console]: No AFIs were selected, so only chi-squared will be permuted.
+
+
+['9999', '16', '15', 'multicore', 'FALSE']
+Wrapper appends (requested_ncpus,"none") on return without inspecting these normalized arguments (fit.py:104).
