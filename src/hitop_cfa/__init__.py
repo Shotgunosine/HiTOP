@@ -30,7 +30,8 @@ from .effect_size import (dif_effect_sizes, scalar_residual_bias,
                           summary_row)
 from .ladder import (configural_status, first_failing_level,
                      highest_level_passed)
-from .convdiv import (ALL_HITOP_SCALES, ANX_SCALES, DEP_SCALES, divergent_auc_table,
+from .convdiv import (ALL_HITOP_SCALES, ANX_SCALES, DEP_SCALES, bootstrap_divergent,
+                      divergent_auc_table,
                       HITOP_SUM_SCALES, add_core_aliases,
                       add_core_sum_columns, calc_dhs,
                       check_convergent_hypotheses, divergent_results_table,

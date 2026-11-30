@@ -41,3 +41,14 @@ Run from the repository root with the pixi environment on the path:
   to all 48 cells, both anchors and the item-level counts (percentile, bias-corrected, basic
   and normal intervals on the repo's own draws; ~2 min). The tables as they stood before
   these fixes are in `data/_backup_pre_n_fixes_20261124/`.
+
+- **Third review (2026-11-30)**: `codex/REVIEW.md` (findings C1-C5, by an independent
+  reviewer) with its scripts and outputs in `codex/`. Checks of those findings, in `audit/`:
+  `c1_paired_permutation.py <gp|en> <scale> [n_perm]` (row-shuffle vs within-person
+  permutation for the wave comparisons; a few minutes per cell at 300 permutations;
+  writes `c1_<cohort>_<scale>.csv`), `c2_bootstrap_check.py` (helpers behind
+  `bootstrap_divergent`, why mutual information is not bootstrapped, and the D3 base-rate
+  calculation; ~1 min) and `c4_interval_coverage.py` (coverage of percentile and
+  bias-corrected intervals under the balanced and median anchors in a simple simulation;
+  ~1 min). The validity tables as they stood before the bootstrap tests were added are in
+  `data/_backup_pre_codex_fixes_20261130/`.

@@ -541,6 +541,9 @@ def run_divergent(mydata, rng, nperms=1000, n_subsamples=1000,
 def divergent_results_table(perm_res, sub_res, info, ci=95.0):
     """Tidy one-row-per-hypothesis frame.
 
+    p_half_sample (last column) tests "difference = 0" from the half-sample
+    distribution; see bootstrap_divergent for the bootstrap counterpart.
+
     p_value is the equal-tail two-sided permutation p (the observed row is
     counted in the reference set, so the smallest possible value is
     2/(nperms+1)). ``supported`` = significant in the predicted direction
@@ -573,6 +576,13 @@ def divergent_results_table(perm_res, sub_res, info, ci=95.0):
             perm_null_sd=float(x[1:].std(ddof=1)),
             half_sample_sd=float(sub_res[dh].values.std(ddof=1)),
             n=info[dh]['n'], n_excluded=info[dh]['n_excluded'],
+            # two-sided p of "difference = 0" from the same half-sample
+            # distribution as the interval (share of obs + deviation on the
+            # far side of zero, doubled). Unlike p_value it is a test of
+            # equality of the two associations, not of independence.
+            p_half_sample=min(1.0, 2 * min(
+                (np.sum(obs + dev <= 0) + 1) / (dev.size + 1),
+                (np.sum(obs + dev >= 0) + 1) / (dev.size + 1))),
         ))
     return pd.DataFrame(rows)
 
@@ -606,3 +616,118 @@ def divergent_auc_table(mydata, pna_rule='literal'):
     out = pd.DataFrame(rows)
     out['auc_difference'] = out.auc_predicted - out.auc_other
     return out
+
+
+# ---------------------------------------------------------------------------
+# Bootstrap tests of "the two associations are equal" (exploratory)
+# ---------------------------------------------------------------------------
+def _auc(y, x):
+    """AUC from ranks (ties get average ranks); equals roc_auc_score."""
+    y = np.asarray(y, dtype=bool)
+    n1 = int(y.sum())
+    n0 = y.size - n1
+    if n1 == 0 or n0 == 0:
+        return np.nan
+    return (stats.rankdata(x)[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
+
+
+def _spearman(x, y):
+    return float(np.corrcoef(stats.rankdata(x), stats.rankdata(y))[0, 1])
+
+
+def _pair_stats(cols, dh):
+    """(association with the predicted criterion, with the other one)."""
+    if dh == 'd1':
+        return (_spearman(cols['gad_phq_sum'], cols['hitop_sum_invcores']),
+                _spearman(cols['baars_sum'], cols['hitop_sum_invcores']))
+    feat, lab_a, lab_b = MI_HYPS[dh][:3]
+    return _auc(cols[lab_a], cols[feat]), _auc(cols[lab_b], cols[feat])
+
+
+def bootstrap_divergent(mydata, n_boot=10000, seed=12345, pna_rule='literal',
+                        hyps=None, ci=95.0):
+    """Bootstrap tests of the divergent hypotheses (exploratory; not in the
+    prereg).
+
+    The preregistered permutation test (run_divergent) shuffles the criteria
+    against the predictor, so its null is "the predictor is unrelated to
+    both criteria". The hypotheses are about a DIFFERENCE between two real
+    associations. This resamples respondents with replacement, within
+    sample_type, and asks whether that difference is distinguishable from
+    zero:
+
+        D1          Spearman(HiTOP, GAD+PHQ) - Spearman(HiTOP, BAARS)
+        D2-D5, exd  AUC(predictor, predicted indicator)
+                    - AUC(predictor, other indicator)
+
+    AUC replaces mutual information for two reasons. The k-nearest-neighbour
+    MI estimator cannot be bootstrapped: a resample contains each respondent
+    about 1.6 times on average among those drawn, and a duplicate is its own
+    nearest neighbour with the same label, which inflates the estimate (the
+    half-sample p of divergent_results_table is the MI-scale test instead).
+    And AUC does not depend on the base rate of the indicator, which is what
+    drives the D3 result on the MI scale.
+
+    Same respondents per hypothesis as run_divergent (HYP_ROWSETS). Each row
+    set has its own generator, so results do not depend on ``hyps``. Rows
+    are given for the pooled sample (the preregistered analysis population)
+    and within each sample_type, from the same resamples.
+
+    Returns one row per hypothesis x sample: the two associations, their
+    difference, bootstrap SE, percentile interval, and p_boot, the two-sided
+    p of "difference = 0" (twice the share of resampled differences on the
+    far side of zero). ``supported_boot`` = interval above zero.
+    """
+    hyps_wanted = DH_NAMES if hyps is None else list(hyps)
+    lo, hi = (100 - ci) / 2, 100 - (100 - ci) / 2
+    rows = []
+    for k, (name, rs_hyps, flags) in enumerate(HYP_ROWSETS):
+        rs_hyps = [h for h in rs_hyps if h in hyps_wanted]
+        if not rs_hyps:
+            continue
+        frame = (mydata.loc[~_pna_mask(mydata, flags, pna_rule),
+                            ['sample_type'] + COLS_FOR_D]
+                 .reset_index(drop=True))
+        st = frame.sample_type.values
+        cols = {c: frame[c].values for c in COLS_FOR_D}
+        strata = [np.flatnonzero(st == v) for v in pd.unique(st)]
+        samples = [('pooled', np.ones(len(frame), dtype=bool))] + [
+            (f'sample_type_{v}', st == v) for v in pd.unique(st)]
+
+        def stats_for(index):
+            res = []
+            for label, mask in samples:
+                ix = index if label == 'pooled' else index[mask[index]]
+                c = {key: val[ix] for key, val in cols.items()}
+                res.append([_pair_stats(c, dh) for dh in rs_hyps])
+            return np.array(res, dtype=float)      # sample x hyp x 2
+
+        obs = stats_for(np.arange(len(frame)))
+        rng = np.random.default_rng([int(seed), k])
+        boot = np.empty((n_boot,) + obs.shape)
+        for b in range(n_boot):
+            boot[b] = stats_for(np.concatenate(
+                [rng.choice(r, size=r.size, replace=True) for r in strata]))
+        for si, (label, mask) in enumerate(samples):
+            for hi_, dh in enumerate(rs_hyps):
+                d_obs = obs[si, hi_, 0] - obs[si, hi_, 1]
+                d = boot[:, si, hi_, 0] - boot[:, si, hi_, 1]
+                d = d[~np.isnan(d)]
+                p = min(1.0, 2 * min((np.sum(d <= 0) + 1) / (d.size + 1),
+                                     (np.sum(d >= 0) + 1) / (d.size + 1)))
+                ci_lo, ci_hi = np.percentile(d, [lo, hi])
+                rows.append(dict(
+                    hypothesis=dh.upper() if not dh.startswith('ex') else dh,
+                    sample=label, n=int(mask.sum()),
+                    statistic=('spearman_difference' if dh == 'd1'
+                               else 'auc_difference'),
+                    predicted=float(obs[si, hi_, 0]),
+                    other=float(obs[si, hi_, 1]),
+                    difference=float(d_obs),
+                    boot_mean=float(d.mean()), boot_se=float(d.std(ddof=1)),
+                    ci_lower=float(ci_lo), ci_upper=float(ci_hi),
+                    p_boot=float(p),
+                    supported_boot=bool(ci_lo > 0),
+                    significant_unpredicted_boot=bool(ci_hi < 0),
+                    n_boot=int(d.size)))
+    return pd.DataFrame(rows)

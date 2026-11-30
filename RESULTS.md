@@ -82,13 +82,20 @@ under [Provenance and pending items](#provenance-and-pending-items).
    GP–EN cores, the triple cores and the EN–VAL cores. With the
    preregistered two-sided tests, D1 and D2 are supported under every
    scoring. D3 is significant in the *unpredicted* direction under every
-   scoring, which the unequal base rates of the two indicators would
-   produce on their own (AUC .85 vs .85). D4 and D5 meet the
+   scoring; that is a base-rate effect of the mutual-information statistic,
+   and by AUC the BAARS total predicts the two indicators equally (.85 vs
+   .85; bootstrap difference .00, 95% CI −.04 to .04). D4 and D5 meet the
    preregistered test under the confirmatory GP–EN cores only (D4
    p = .004; D5 p = .036, a borderline value that is .041 when ten
    permutation seeds are pooled; under the other scorings p = .06–.13 for
    D4 and .42–.83 for D5), and for both the half-sample interval of the
-   difference includes zero. Within the general-population sample D2 is not
+   difference includes zero. The preregistered permutation test asks
+   whether the score is unrelated to both criteria, not whether the two
+   associations differ; exploratory bootstrap tests of the difference
+   (Spearman for D1, AUC for D2–D5) agree with it for D1 and D2, support
+   D4 under every scoring (GP–EN cores: AUC difference .028, 95% CI .003
+   to .053), and find no difference for D5 under any (.002, −.020 to
+   .025). Within the general-population sample D2 is not
    borne out by AUC (.83 vs .83) (`NB_core_effects.ipynb`).
 7. **Test–retest reliability is good in the pooled and general-population
    samples and lower in the enriched sample; it mostly survives item
@@ -209,7 +216,13 @@ sensitivity analysis; the prereg specifies GP–EN cores).
    sample; the observed statistic plus the 2.5 and 97.5 percentiles of
    the subsample deviations), not bootstrap intervals, because resampling
    with replacement duplicates points and breaks the nearest-neighbour
-   estimator.
+   estimator (on these data each mutual-information estimate rises by
+   about .04 in a bootstrap resample). Two exploratory tests of "the
+   difference is zero" are reported beside the preregistered permutation
+   test: a p-value from the same half-sample distribution, and a
+   bootstrap test on statistics that can be bootstrapped (the Spearman
+   difference for D1 and the AUC difference for D2–D5; 10,000 resamples
+   within sample). Neither is preregistered.
 10. **Attention checks and exclusion-sensitivity analyses.** The first-page
     grid check added in the August 2023 update was enforced by YouGov at
     fielding, so it removes no delivered respondent; the analysis samples
@@ -579,13 +592,16 @@ How the tests are run (the first four follow the review and audit):
   bothered on the other (5 enriched respondents for C7, 4 for D2 and D3)
   changes no verdict (C7 z = 14.55; D2 and D3 p = .002; the GP–EN D2
   statistic moves from .160 to .153).
-- **A caution about what the permutation test for D2–D5 tests.** As
-  preregistered, it shuffles the indicators against the predictor, so its
-  null is "the score is unrelated to both indicators", not "the two
-  mutual-information values are equal". When both associations are real,
+- **A caution about what the permutation test tests.** As
+  preregistered, it shuffles the criteria against the predictor, so its
+  null is "the score is unrelated to both criteria", not "the two
+  associations are equal". For D2–D5, when both associations are real,
   that null is narrower (SD .011–.019) than the sampling spread of the
   difference (half-sample SD .023–.029), so a small permutation p can sit
-  beside an interval that includes zero.
+  beside an interval that includes zero. For D1 the same mismatch runs
+  the other way: the permutation null (SD .017–.018) is wider than the
+  sampling spread of the correlation difference (.012–.013), so that test
+  is conservative. The tests of equality below address this directly.
 
 **Convergent (all seven supported under all four scorings):** C1
 anhedonic depression ~ PHQ-8 Spearman r = .90 (full) / .88 (triple) / .80
@@ -605,18 +621,23 @@ full PHQ-8, all three are also supported (deviation 11).
 |---|---|---|---|---|---|
 | D1 HiTOP↔GAD/PHQ > HiTOP↔BAARS | Δρ = .105, p = .002 | Δρ = .101, p = .004 | Δρ = .100, p = .002 | Δρ = .092, p = .002 | **supported** |
 | D2 HiTOP → mood/anx-bothered > attention-bothered | ΔMI = .205, p = .002 | ΔMI = .160, p = .002 | ΔMI = .165, p = .002 | ΔMI = .154, p = .002 | **supported** (pooled sample; see AUCs) |
-| D3 BAARS → attention > mood/anx | ΔMI = −.084, p = .002 | ΔMI = −.085, p = .002 | ΔMI = −.084, p = .002 | ΔMI = −.084, p = .002 | **not supported**; significant in the unpredicted direction, as unequal base rates alone would produce |
+| D3 BAARS → attention > mood/anx | ΔMI = −.084, p = .002 | ΔMI = −.085, p = .002 | ΔMI = −.084, p = .002 | ΔMI = −.084, p = .002 | **not supported**; significant in the unpredicted direction on the MI scale, a base-rate effect (no difference in AUC) |
 | D4 HiTOP-mood → mood > anxiety | ΔMI = .035, p = .060 | ΔMI = .044, p = .004 | ΔMI = .028, p = .12 | ΔMI = .027, p = .13 | **supported under the confirmatory GP–EN cores only** |
 | D5 HiTOP-anx → anxiety > mood | ΔMI = −.006, p = .83 | ΔMI = .016, p = .036 | ΔMI = .001, p = .42 | ΔMI = −.001, p = .48 | **supported under the confirmatory GP–EN cores only**, borderline |
 
-- **D3.** Mutual information is bounded by the entropy of the label.
+- **D3.** The negative mutual-information difference is a base-rate
+  effect, not evidence that the BAARS total predicts mood/anxiety better.
   Mood/anxiety-bothered is true for 50% of respondents and
-  attention-bothered for 15%, so any predictor has more information to
-  give about the former. By AUC the BAARS total predicts the two equally
-  in the pooled sample (.847 vs .846); within the general-population
-  sample it predicts attention-bothered better (.92 vs .81), as
+  attention-bothered for 15%. By AUC the BAARS total predicts the two
+  equally in the pooled sample (.847 vs .846; bootstrap difference .001,
+  95% CI −.038 to .039), and two indicators predicted equally well at
+  those base rates differ in mutual information by about −.09 under a
+  binormal model, against −.084 observed
+  (`review_checks/audit/c2_bootstrap_check.py`). Within the
+  general-population sample the BAARS total predicts attention-bothered
+  better (.92 vs .81; difference .11, 95% CI .07 to .16), as
   hypothesised, and within the enriched sample slightly worse (.69 vs
-  .73).
+  .73; −.04, −.15 to .07).
 - **D2** is supported by the preregistered test under every scoring, but
   the support comes from the pooled and enriched samples (AUC .865 vs .773 pooled; .78 vs .59 enriched). Within the general-population sample the
   HiTOP sum predicts the two indicators equally (.83 vs .83).
@@ -643,6 +664,56 @@ full PHQ-8, all three are also supported (deviation 11).
   the same caveat as D4 and D5: 5 of their 8 half-sample intervals
   include zero (both under the full scales and under the GP–EN cores, and
   exd4 under the EN–VAL cores).
+
+**Tests of equality (exploratory, not preregistered).** The hypotheses
+say one association is stronger than another. Two tests of "the
+difference is zero" are set beside the preregistered permutation p, for
+the pooled sample (`convdiv_three_tests.csv`, `convdiv_bootstrap_*.csv`):
+the half-sample p uses the preregistered statistic and the half-sample
+distribution behind the intervals; the bootstrap resamples respondents
+within sample 10,000 times and uses the Spearman difference for D1 and
+the difference in AUC for D2–D5. Mutual information itself cannot be
+bootstrapped (deviation 9), and AUC does not depend on base rates.
+
+GP–EN cores (the confirmatory scoring):
+
+| hypothesis | permutation p | half-sample p | bootstrap difference [95% CI] | bootstrap p |
+|---|---|---|---|---|
+| D1 | .004 | .002 | Δρ = .101 [.076, .127] | < .001 |
+| D2 | .002 | .002 | ΔAUC = .089 [.049, .129] | < .001 |
+| D3 | .002 (unpredicted) | .002 (unpredicted) | ΔAUC = −.002 [−.040, .037] | .93 |
+| D4 | .004 | .10 | ΔAUC = .028 [.003, .053] | .029 |
+| D5 | .036 | .48 | ΔAUC = .002 [−.020, .025] | .83 |
+| exd4 | .032 | .21 | ΔAUC = .020 [−.007, .048] | .14 |
+| exd5 | .002 | .13 | ΔAUC = .022 [−.002, .045] | .070 |
+
+Across the four scorings:
+
+| hypothesis | bootstrap p (full / gp_en / triple / en_val) | half-sample p (same order) |
+|---|---|---|
+| D1 | < .001 in all | .002 in all |
+| D2 | < .001 in all | .002 in all |
+| D3 | .98 / .93 / .98 / .98 | .008 / .002 / .008 / .008 (unpredicted) |
+| D4 | .011 / .029 / .011 / .014 | .15 / .10 / .29 / .27 |
+| D5 | .78 / .83 / .87 / .85 | .80 / .48 / 1.0 / .94 |
+| exd4 | .022 / .14 / .006 / .088 | .094 / .21 / .038 / .11 |
+| exd5 | .048 / .070 / .011 / .002 | .070 / .13 / .018 / .006 |
+
+- **D1 and D2** hold under every test and scoring. For D1 the bootstrap
+  interval matches the half-sample interval (.075 to .126).
+- **D3** shows no difference in AUC under any scoring. The significant
+  mutual-information difference in the unpredicted direction is the
+  base-rate effect described above.
+- **D4** is supported by the AUC bootstrap under all four scorings
+  (difference .028–.034), though not within either sample alone (GP .026,
+  95% CI −.012 to .064; enriched .054, −.032 to .141), and not by the
+  half-sample test on the mutual-information scale (p = .10–.29).
+- **D5** shows no difference under any test of equality or scoring (AUC
+  .857 vs .855 with the GP–EN cores). Its permutation p of .036 says the
+  anxiety sum is related to the indicators, not that it is specific to
+  anxiety.
+- **exd4 and exd5** are mixed: each is supported by the bootstrap under
+  some scorings and not others (exd5 under three of four).
 
 Fourteen of the sixteen hypothesis rows have the same outcome under all
 four scorings; D4 and D5 are the two that differ. Core scoring changes no
@@ -1336,6 +1407,26 @@ Not done: the saved search histories were not relabelled (N16; the text
 now says the arbitrary-pick label applies to future runs), and no core was
 re-derived.
 
+### Revision of 2026-11-30
+
+A third, independent review (`review_checks/codex/REVIEW.md`, findings
+C1–C5) was checked finding by finding
+(`review_checks/audit/c1_paired_permutation.py`,
+`c2_bootstrap_check.py`, `c4_interval_coverage.py`). All five findings
+are real. So far only C2 has been acted on:
+
+- **Tests of equality for the divergent hypotheses (C2).** Added the
+  half-sample p (`p_half_sample` in `convdiv_*.csv`) and bootstrap tests
+  (`hitop_cfa.convdiv.bootstrap_divergent`; `convdiv_bootstrap_*.csv`,
+  `convdiv_three_tests.csv`), reported under "Tests of equality". The
+  caution on the permutation null now covers D1, and the D3 base-rate
+  explanation rests on the AUC comparison and a binormal calculation
+  rather than on the entropy bound. No existing column of any validity
+  table changed (compared with `data/_backup_pre_codex_fixes_20261130/`).
+
+Open, awaiting decisions (see Pending): C1, C3, C4, C5 and five small
+number corrections.
+
 ### Standing notes
 
 - `NB_5_compare_to_archived.ipynb` is the pre-measEq regression harness;
@@ -1373,6 +1464,35 @@ re-derived.
 
 ### Pending
 
+- **Open findings of the 2026-11-30 review** (`review_checks/codex/REVIEW.md`):
+  - *C1.* The within-sample wave comparisons (gp1_gp2, en1_en2) treat the
+    two visits of the same respondents as independent groups. A check with
+    a within-person permutation (300 permutations,
+    `review_checks/audit/c1_paired_permutation.py`) shows the saved tests
+    are conservative; nine of the ten "passes strict" cells still pass
+    every level, the two configural failures remain, and GP SCT moves to a
+    configural p of .03. The reported table has not been replaced.
+  - *C3.* The DIF effect sizes impose the metric model in all 49 cells,
+    36 of which fail at or below the metric level, so loading and
+    threshold differences are not represented; the statement in the
+    decision-rules section that loading-only violations do not bias sums
+    is wrong for ordinal items.
+    "Small everywhere" therefore holds only under the metric-model
+    approximation.
+  - *C4.* The bias-corrected intervals under the median anchor undercover
+    (80–93% in a simple simulation,
+    `review_checks/audit/c4_interval_coverage.py`; percentile intervals
+    there cover 99–100%, and both methods are close to nominal under the
+    balanced anchor). The median-anchor counts of 5 and 15 bracket the
+    truth and neither is a count of 95%-level results.
+  - *C5.* The worker record stores the requested worker count when
+    semTools silently runs serially (one worker) or caps the count.
+  - Small corrections: the PHQ-8 draw median is .36, not .37; implied
+    means match within .021, not .02; the exhaustive searches test three
+    delta levels plus configural per pair; the pooled ten-seed p uses
+    10,000 permutations plus ten copies of the observed statistic; the
+    "identical columns" statement of the 2026-11-24 revision excludes run
+    times.
 - **`NB_2_cfa_as_reg.ipynb` is committed without outputs.** It is the
   main confirmatory notebook; its results are in `data/cfa/`. Re-executing
   it takes days and would rewrite those tables.
