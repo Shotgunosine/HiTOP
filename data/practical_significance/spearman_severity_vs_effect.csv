@@ -1,0 +1,115 @@
+comparison,n_cells,severity,effect,spearman_rho,p
+like-for-like (transitions the permutation ladder tested),37,conventional: -min dCFI,gross % (balanced),0.229,0.1725
+like-for-like (transitions the permutation ladder tested),37,conventional: -min dCFI,gross % (median anchor),0.276,0.0979
+like-for-like (transitions the permutation ladder tested),37,conventional: -min dCFI,max dMACS (balanced),0.402,0.0137
+like-for-like (transitions the permutation ladder tested),37,conventional: -min dCFI,max dMACS (median anchor),0.417,0.0103
+like-for-like (transitions the permutation ladder tested),37,conventional: -min dCFI,|net| % (balanced),0.004,0.98
+like-for-like (transitions the permutation ladder tested),37,conventional: -min dCFI,|net| % (median anchor),0.357,0.0302
+like-for-like (transitions the permutation ladder tested),37,conventional: max dRMSEA,gross % (balanced),-0.171,0.3117
+like-for-like (transitions the permutation ladder tested),37,conventional: max dRMSEA,gross % (median anchor),-0.306,0.0655
+like-for-like (transitions the permutation ladder tested),37,conventional: max dRMSEA,max dMACS (balanced),-0.27,0.1056
+like-for-like (transitions the permutation ladder tested),37,conventional: max dRMSEA,max dMACS (median anchor),-0.22,0.1909
+like-for-like (transitions the permutation ladder tested),37,conventional: max dRMSEA,|net| % (balanced),-0.043,0.8008
+like-for-like (transitions the permutation ladder tested),37,conventional: max dRMSEA,|net| % (median anchor),0.235,0.1623
+like-for-like (transitions the permutation ladder tested),37,LRT: -log10 min p,gross % (balanced),0.171,0.3117
+like-for-like (transitions the permutation ladder tested),37,LRT: -log10 min p,gross % (median anchor),0.149,0.3775
+like-for-like (transitions the permutation ladder tested),37,LRT: -log10 min p,max dMACS (balanced),0.299,0.0721
+like-for-like (transitions the permutation ladder tested),37,LRT: -log10 min p,max dMACS (median anchor),0.215,0.2017
+like-for-like (transitions the permutation ladder tested),37,LRT: -log10 min p,|net| % (balanced),-0.133,0.4329
+like-for-like (transitions the permutation ladder tested),37,LRT: -log10 min p,|net| % (median anchor),0.079,0.6402
+like-for-like (transitions the permutation ladder tested),37,RMSEA_D: max,gross % (balanced),0.136,0.4227
+like-for-like (transitions the permutation ladder tested),37,RMSEA_D: max,gross % (median anchor),0.095,0.5756
+like-for-like (transitions the permutation ladder tested),37,RMSEA_D: max,max dMACS (balanced),0.161,0.3397
+like-for-like (transitions the permutation ladder tested),37,RMSEA_D: max,max dMACS (median anchor),0.17,0.3141
+like-for-like (transitions the permutation ladder tested),37,RMSEA_D: max,|net| % (balanced),-0.134,0.4287
+like-for-like (transitions the permutation ladder tested),37,RMSEA_D: max,|net| % (median anchor),0.292,0.0791
+like-for-like (transitions the permutation ladder tested),37,DMI: -min dCFI margin,gross % (balanced),0.271,0.105
+like-for-like (transitions the permutation ladder tested),37,DMI: -min dCFI margin,gross % (median anchor),0.303,0.0685
+like-for-like (transitions the permutation ladder tested),37,DMI: -min dCFI margin,max dMACS (balanced),0.463,0.0039
+like-for-like (transitions the permutation ladder tested),37,DMI: -min dCFI margin,max dMACS (median anchor),0.443,0.006
+like-for-like (transitions the permutation ladder tested),37,DMI: -min dCFI margin,|net| % (balanced),-0.056,0.7405
+like-for-like (transitions the permutation ladder tested),37,DMI: -min dCFI margin,|net| % (median anchor),0.246,0.143
+like-for-like (transitions the permutation ladder tested),37,DMI: max dRMSEA margin,gross % (balanced),0.055,0.7485
+like-for-like (transitions the permutation ladder tested),37,DMI: max dRMSEA margin,gross % (median anchor),-0.072,0.6716
+like-for-like (transitions the permutation ladder tested),37,DMI: max dRMSEA margin,max dMACS (balanced),-0.04,0.816
+like-for-like (transitions the permutation ladder tested),37,DMI: max dRMSEA margin,max dMACS (median anchor),-0.023,0.8936
+like-for-like (transitions the permutation ladder tested),37,DMI: max dRMSEA margin,|net| % (balanced),-0.027,0.8721
+like-for-like (transitions the permutation ladder tested),37,DMI: max dRMSEA margin,|net| % (median anchor),0.205,0.2235
+like-for-like (transitions the permutation ladder tested),37,permutation: -log10 min p,gross % (balanced),0.344,0.037
+like-for-like (transitions the permutation ladder tested),37,permutation: -log10 min p,gross % (median anchor),0.309,0.0624
+like-for-like (transitions the permutation ladder tested),37,permutation: -log10 min p,max dMACS (balanced),0.398,0.0146
+like-for-like (transitions the permutation ladder tested),37,permutation: -log10 min p,max dMACS (median anchor),0.338,0.0406
+like-for-like (transitions the permutation ladder tested),37,permutation: -log10 min p,|net| % (balanced),-0.05,0.7688
+like-for-like (transitions the permutation ladder tested),37,permutation: -log10 min p,|net| % (median anchor),0.172,0.3096
+all four transitions (no permutation row possible),48,conventional: -min dCFI,gross % (balanced),0.619,0.0
+all four transitions (no permutation row possible),48,conventional: -min dCFI,gross % (median anchor),0.662,0.0
+all four transitions (no permutation row possible),48,conventional: -min dCFI,max dMACS (balanced),0.677,0.0
+all four transitions (no permutation row possible),48,conventional: -min dCFI,max dMACS (median anchor),0.708,0.0
+all four transitions (no permutation row possible),48,conventional: -min dCFI,|net| % (balanced),0.197,0.1802
+all four transitions (no permutation row possible),48,conventional: -min dCFI,|net| % (median anchor),0.217,0.138
+all four transitions (no permutation row possible),48,conventional: max dRMSEA,gross % (balanced),0.207,0.1587
+all four transitions (no permutation row possible),48,conventional: max dRMSEA,gross % (median anchor),0.127,0.3906
+all four transitions (no permutation row possible),48,conventional: max dRMSEA,max dMACS (balanced),-0.003,0.9819
+all four transitions (no permutation row possible),48,conventional: max dRMSEA,max dMACS (median anchor),0.104,0.4815
+all four transitions (no permutation row possible),48,conventional: max dRMSEA,|net| % (balanced),0.134,0.3632
+all four transitions (no permutation row possible),48,conventional: max dRMSEA,|net| % (median anchor),0.277,0.0567
+all four transitions (no permutation row possible),48,LRT: -log10 min p,gross % (balanced),0.608,0.0
+all four transitions (no permutation row possible),48,LRT: -log10 min p,gross % (median anchor),0.634,0.0
+all four transitions (no permutation row possible),48,LRT: -log10 min p,max dMACS (balanced),0.74,0.0
+all four transitions (no permutation row possible),48,LRT: -log10 min p,max dMACS (median anchor),0.666,0.0
+all four transitions (no permutation row possible),48,LRT: -log10 min p,|net| % (balanced),0.276,0.0576
+all four transitions (no permutation row possible),48,LRT: -log10 min p,|net| % (median anchor),0.099,0.505
+all four transitions (no permutation row possible),48,RMSEA_D: max,gross % (balanced),0.657,0.0
+all four transitions (no permutation row possible),48,RMSEA_D: max,gross % (median anchor),0.656,0.0
+all four transitions (no permutation row possible),48,RMSEA_D: max,max dMACS (balanced),0.635,0.0
+all four transitions (no permutation row possible),48,RMSEA_D: max,max dMACS (median anchor),0.64,0.0
+all four transitions (no permutation row possible),48,RMSEA_D: max,|net| % (balanced),0.253,0.083
+all four transitions (no permutation row possible),48,RMSEA_D: max,|net| % (median anchor),0.199,0.1761
+all four transitions (no permutation row possible),48,DMI: -min dCFI margin,gross % (balanced),0.608,0.0
+all four transitions (no permutation row possible),48,DMI: -min dCFI margin,gross % (median anchor),0.637,0.0
+all four transitions (no permutation row possible),48,DMI: -min dCFI margin,max dMACS (balanced),0.712,0.0
+all four transitions (no permutation row possible),48,DMI: -min dCFI margin,max dMACS (median anchor),0.713,0.0
+all four transitions (no permutation row possible),48,DMI: -min dCFI margin,|net| % (balanced),0.179,0.2238
+all four transitions (no permutation row possible),48,DMI: -min dCFI margin,|net| % (median anchor),0.15,0.3086
+all four transitions (no permutation row possible),48,DMI: max dRMSEA margin,gross % (balanced),0.329,0.0225
+all four transitions (no permutation row possible),48,DMI: max dRMSEA margin,gross % (median anchor),0.243,0.0956
+all four transitions (no permutation row possible),48,DMI: max dRMSEA margin,max dMACS (balanced),0.206,0.1601
+all four transitions (no permutation row possible),48,DMI: max dRMSEA margin,max dMACS (median anchor),0.268,0.0656
+all four transitions (no permutation row possible),48,DMI: max dRMSEA margin,|net| % (balanced),0.176,0.2319
+all four transitions (no permutation row possible),48,DMI: max dRMSEA margin,|net| % (median anchor),0.283,0.0513
+"all four transitions, like-for-like cells only",37,conventional: -min dCFI,gross % (balanced),0.685,0.0
+"all four transitions, like-for-like cells only",37,conventional: -min dCFI,gross % (median anchor),0.715,0.0
+"all four transitions, like-for-like cells only",37,conventional: -min dCFI,max dMACS (balanced),0.794,0.0
+"all four transitions, like-for-like cells only",37,conventional: -min dCFI,max dMACS (median anchor),0.805,0.0
+"all four transitions, like-for-like cells only",37,conventional: -min dCFI,|net| % (balanced),0.345,0.0365
+"all four transitions, like-for-like cells only",37,conventional: -min dCFI,|net| % (median anchor),0.345,0.0366
+"all four transitions, like-for-like cells only",37,conventional: max dRMSEA,gross % (balanced),0.182,0.2813
+"all four transitions, like-for-like cells only",37,conventional: max dRMSEA,gross % (median anchor),0.081,0.6327
+"all four transitions, like-for-like cells only",37,conventional: max dRMSEA,max dMACS (balanced),0.095,0.5766
+"all four transitions, like-for-like cells only",37,conventional: max dRMSEA,max dMACS (median anchor),0.151,0.3718
+"all four transitions, like-for-like cells only",37,conventional: max dRMSEA,|net| % (balanced),0.317,0.0557
+"all four transitions, like-for-like cells only",37,conventional: max dRMSEA,|net| % (median anchor),0.356,0.0308
+"all four transitions, like-for-like cells only",37,LRT: -log10 min p,gross % (balanced),0.624,0.0
+"all four transitions, like-for-like cells only",37,LRT: -log10 min p,gross % (median anchor),0.615,0.0001
+"all four transitions, like-for-like cells only",37,LRT: -log10 min p,max dMACS (balanced),0.714,0.0
+"all four transitions, like-for-like cells only",37,LRT: -log10 min p,max dMACS (median anchor),0.647,0.0
+"all four transitions, like-for-like cells only",37,LRT: -log10 min p,|net| % (balanced),0.312,0.0598
+"all four transitions, like-for-like cells only",37,LRT: -log10 min p,|net| % (median anchor),0.185,0.2735
+"all four transitions, like-for-like cells only",37,RMSEA_D: max,gross % (balanced),0.661,0.0
+"all four transitions, like-for-like cells only",37,RMSEA_D: max,gross % (median anchor),0.643,0.0
+"all four transitions, like-for-like cells only",37,RMSEA_D: max,max dMACS (balanced),0.678,0.0
+"all four transitions, like-for-like cells only",37,RMSEA_D: max,max dMACS (median anchor),0.664,0.0
+"all four transitions, like-for-like cells only",37,RMSEA_D: max,|net| % (balanced),0.4,0.0141
+"all four transitions, like-for-like cells only",37,RMSEA_D: max,|net| % (median anchor),0.302,0.0696
+"all four transitions, like-for-like cells only",37,DMI: -min dCFI margin,gross % (balanced),0.679,0.0
+"all four transitions, like-for-like cells only",37,DMI: -min dCFI margin,gross % (median anchor),0.691,0.0
+"all four transitions, like-for-like cells only",37,DMI: -min dCFI margin,max dMACS (balanced),0.798,0.0
+"all four transitions, like-for-like cells only",37,DMI: -min dCFI margin,max dMACS (median anchor),0.781,0.0
+"all four transitions, like-for-like cells only",37,DMI: -min dCFI margin,|net| % (balanced),0.297,0.0741
+"all four transitions, like-for-like cells only",37,DMI: -min dCFI margin,|net| % (median anchor),0.268,0.1093
+"all four transitions, like-for-like cells only",37,DMI: max dRMSEA margin,gross % (balanced),0.31,0.062
+"all four transitions, like-for-like cells only",37,DMI: max dRMSEA margin,gross % (median anchor),0.206,0.2211
+"all four transitions, like-for-like cells only",37,DMI: max dRMSEA margin,max dMACS (balanced),0.239,0.1536
+"all four transitions, like-for-like cells only",37,DMI: max dRMSEA margin,max dMACS (median anchor),0.269,0.1076
+"all four transitions, like-for-like cells only",37,DMI: max dRMSEA margin,|net| % (balanced),0.253,0.1315
+"all four transitions, like-for-like cells only",37,DMI: max dRMSEA margin,|net| % (median anchor),0.324,0.0503

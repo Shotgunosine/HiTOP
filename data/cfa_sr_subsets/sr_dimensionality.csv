@@ -1,0 +1,7 @@
+scale,group,converged,reason,n,phi,phi_lo,phi_hi,ecv,omega_h,omega_t,attenuation,n_inflation,attenuation_vs_unidim,n_inflation_vs_unidim,r_sum_f1,r_sum_f2
+sr_insomnia_verbatim,validation,False,3 items: 2-factor EFA not identified,,,,,,,,,,,,,
+sr_insomnia_verbatim,en,False,3 items: 2-factor EFA not identified,,,,,,,,,,,,,
+sr_insomnia_verbatim,gp,False,3 items: 2-factor EFA not identified,,,,,,,,,,,,,
+sr_social_anxiety,validation,True,,496.0,0.6478953929573787,0.5306354674372484,0.7651553184775091,0.6898822970140688,0.7163425626280453,0.9128559243826101,0.8463702278719669,1.39598015275164,0.885848101766236,1.2743287527598757,0.8844835439698925,0.8482730961911769
+sr_social_anxiety,gp,False,2-factor EFA did not converge,,,,,,,,,,,,,
+sr_social_anxiety,en,True,,305.0,0.7405873945763423,0.5674589190118298,0.9137158701408548,0.7801010512477392,0.7717333687955396,0.9073494974843178,0.8784835620519826,1.2957843219358534,0.9222450608010445,1.175729253356554,0.880724068820269,0.8960872644292939

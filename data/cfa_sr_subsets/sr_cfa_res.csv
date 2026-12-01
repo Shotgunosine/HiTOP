@@ -1,0 +1,22 @@
+pair,pconfig,pthresholds,pmetric,pscalar,pstrict,scale,sr_scale,items,n_items,config_status
+V_GP,0.522,0.163,0.439,0.0,,sr_anxious_worry,Distress-Dysphoria / Anxious Worry,hitop203 hitop240 hitop265,3,not_testable
+V_EN,0.874,0.079,0.781,0.012,,sr_anxious_worry,Distress-Dysphoria / Anxious Worry,hitop203 hitop240 hitop265,3,not_testable
+GP_EN,0.579,0.908,0.398,0.04,,sr_anxious_worry,Distress-Dysphoria / Anxious Worry,hitop203 hitop240 hitop265,3,not_testable
+V_GP,0.845,0.418,0.069,0.0,,sr_situational_phobia,Specific Phobia Index / Situational Phobias,hitop165 hitop225 hitop247 hitop278,4,pass
+V_EN,0.126,0.524,0.056,0.015,,sr_situational_phobia,Specific Phobia Index / Situational Phobias,hitop165 hitop225 hitop247 hitop278,4,pass
+GP_EN,0.993,0.984,0.729,0.003,,sr_situational_phobia,Specific Phobia Index / Situational Phobias,hitop165 hitop225 hitop247 hitop278,4,pass
+V_GP,0.187,0.619,0.59,0.028,,sr_insomnia_verbatim,Insomnia (verbatim 3 of 4; 4th is rewritten hitop268),hitop160 hitop254 hitop261,3,not_testable
+V_EN,,,,,,sr_insomnia_verbatim,Insomnia (verbatim 3 of 4; 4th is rewritten hitop268),hitop160 hitop254 hitop261,3,nonconverged
+GP_EN,,,,,,sr_insomnia_verbatim,Insomnia (verbatim 3 of 4; 4th is rewritten hitop268),hitop160 hitop254 hitop261,3,nonconverged
+V_GP,0.001,,,,,sr_social_anxiety,Social Anxiety,hitop1 hitop17 hitop114 hitop129 hitop124,5,fail
+V_EN,0.005,,,,,sr_social_anxiety,Social Anxiety,hitop1 hitop17 hitop114 hitop129 hitop124,5,fail
+GP_EN,0.028,,,,,sr_social_anxiety,Social Anxiety,hitop1 hitop17 hitop114 hitop129 hitop124,5,fail
+V_GP,0.519,0.164,0.122,0.748,0.417,sr_shame_guilt,Distress-Dysphoria / Shame-Guilt,hitop72 hitop140 hitop220,3,not_testable
+V_EN,0.55,0.403,0.525,0.164,0.872,sr_shame_guilt,Distress-Dysphoria / Shame-Guilt,hitop72 hitop140 hitop220,3,not_testable
+GP_EN,0.948,0.972,0.456,0.031,,sr_shame_guilt,Distress-Dysphoria / Shame-Guilt,hitop72 hitop140 hitop220,3,not_testable
+V_GP,0.132,0.361,0.018,,,sr_well_being_partial,"Well-being (4 of 5; ""I felt motivated"" not fielded)",hitop23 hitop106 hitop149 hitop244,4,pass
+V_EN,0.321,0.723,0.01,,,sr_well_being_partial,"Well-being (4 of 5; ""I felt motivated"" not fielded)",hitop23 hitop106 hitop149 hitop244,4,pass
+GP_EN,0.157,0.085,0.016,,,sr_well_being_partial,"Well-being (4 of 5; ""I felt motivated"" not fielded)",hitop23 hitop106 hitop149 hitop244,4,pass
+V_GP,0.166,0.203,0.025,,,sr_panic_partial,Panic (3 of 5),hitop126 hitop211 hitop257,3,not_testable
+V_EN,0.359,0.71,0.144,0.0,,sr_panic_partial,Panic (3 of 5),hitop126 hitop211 hitop257,3,not_testable
+GP_EN,0.233,0.36,0.862,0.751,0.208,sr_panic_partial,Panic (3 of 5),hitop126 hitop211 hitop257,3,not_testable

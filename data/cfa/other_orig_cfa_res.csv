@@ -1,0 +1,7 @@
+pair,scale,pconfig,pthresholds,pmetric,pscalar,pstrict,n_items,config_status
+gp_en,phq_sum,0.0,,,,,8,fail
+gp_en,gad_sum,0.065,0.28,0.301,0.244,0.056,7,pass
+gp_en,baars_inattention_sum,0.0,,,,,9,fail
+gp_en,baars_hyperactivity_sum,0.147,0.676,0.415,0.229,0.084,5,pass
+gp_en,baars_impulsivity_sum,0.481,0.376,0.352,0.31,0.704,4,pass
+gp_en,baars_sct_sum,0.0,,,,,9,fail

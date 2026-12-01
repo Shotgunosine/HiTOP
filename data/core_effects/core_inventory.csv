@@ -1,0 +1,35 @@
+core_set,scale,core_level,n_full,n_core,passes_strict,strict_p_by_pair,configural_testable,items,removed
+triple,anhedonic_depression,metric,10,6,False,V_GP:not reached V_EN:not reached GP_EN:not reached,True,hitop77 hitop84 hitop92 hitop123 hitop182 hitop230,hitop39 hitop93 hitop157 hitop246
+triple,anxious_worry,metric,7,3,False,V_GP:not reached V_EN:not reached GP_EN:0.297,False,hitop240 hitop248 hitop265,hitop20 hitop34 hitop89 hitop203
+triple,appetite_gain,metric,4,3,False,V_GP:0.441 V_EN:not reached GP_EN:not reached,False,hitop141 hitop243 hitop275,hitop120
+triple,appetite_loss,none,3,0,False,,False,,
+triple,cognitive_problems,none,4,0,False,,False,,
+triple,hyposomnia,metric,5,4,False,V_GP:not reached V_EN:not reached GP_EN:not reached,True,hitop99 hitop5 hitop66 hitop231,hitop181
+triple,indecisiveness,none,3,0,False,,False,,
+triple,insomnia,scalar,4,3,True,V_GP:0.787 V_EN:0.331 GP_EN:0.524,False,hitop160 hitop254 hitop268,hitop261
+triple,panic,scalar,6,3,True,V_GP:0.201 V_EN:0.407 GP_EN:0.700,False,hitop104 hitop126 hitop215,hitop15 hitop211 hitop257
+triple,separation_insecurity,scalar,8,6,False,V_GP:0.021 V_EN:0.000 GP_EN:0.025,True,hitop40 hitop69 hitop81 hitop136 hitop151 hitop197,hitop50 hitop113
+triple,shame_guilt,none,4,0,False,,False,,
+triple,situational_phobia,metric,5,5,False,V_GP:not reached V_EN:not reached GP_EN:not reached,True,hitop16 hitop165 hitop225 hitop247 hitop278,
+triple,social_anxiety,metric,10,6,False,V_GP:not reached V_EN:not reached GP_EN:not reached,True,hitop114 hitop124 hitop129 hitop204 hitop222 hitop236,hitop1 hitop17 hitop117 hitop258
+triple,well_being,metric,10,3,False,V_GP:not reached V_EN:not reached GP_EN:not reached,False,hitop23 hitop149 hitop250,hitop9 hitop54 hitop106 hitop200 hitop244 hitop245 hitop281
+gp_en,anhedonic_depression,scalar,10,5,True,GP_EN:0.452,True,hitop39 hitop123 hitop182 hitop230 hitop246,hitop77 hitop84 hitop92 hitop93 hitop157
+gp_en,anxious_worry,scalar,7,5,True,GP_EN:0.697,True,hitop34 hitop89 hitop240 hitop248 hitop265,hitop20 hitop203
+gp_en,appetite_gain,scalar,4,3,True,GP_EN:0.892,False,hitop120 hitop243 hitop275,hitop141
+gp_en,appetite_loss,scalar,3,3,True,GP_EN:0.775,False,hitop280 hitop283 hitop109,
+gp_en,cognitive_problems,scalar,4,4,True,GP_EN:0.423,True,hitop67 hitop159 hitop189 hitop142,
+gp_en,hyposomnia,scalar,5,3,True,GP_EN:0.903,False,hitop99 hitop5 hitop66,hitop181 hitop231
+gp_en,indecisiveness,scalar,3,3,False,GP_EN:0.004,False,hitop21 hitop90 hitop95,
+gp_en,insomnia,scalar,4,3,True,GP_EN:0.524,False,hitop160 hitop254 hitop268,hitop261
+gp_en,panic,scalar,6,6,True,GP_EN:0.580,True,hitop15 hitop104 hitop126 hitop211 hitop215 hitop257,
+gp_en,separation_insecurity,scalar,8,8,True,GP_EN:0.093,True,hitop40 hitop50 hitop69 hitop81 hitop113 hitop136 hitop151 hitop197,
+gp_en,shame_guilt,scalar,4,3,True,GP_EN:0.853,False,hitop72 hitop140 hitop143,hitop220
+gp_en,situational_phobia,scalar,5,3,False,GP_EN:0.009,False,hitop16 hitop165 hitop247,hitop225 hitop278
+gp_en,social_anxiety,scalar,10,5,True,GP_EN:0.319,True,hitop17 hitop114 hitop124 hitop236 hitop258,hitop1 hitop117 hitop129 hitop204 hitop222
+gp_en,well_being,scalar,10,5,True,GP_EN:0.371,True,hitop9 hitop23 hitop54 hitop244 hitop281,hitop106 hitop149 hitop200 hitop245 hitop250
+gp_en_other,phq_sum,metric,8,5,False,GP_EN:not reached,True,phq_1 phq_3 phq_4 phq_6 phq_7,phq_2 phq_5 phq_8
+gp_en_other,gad_sum,scalar,7,7,True,GP_EN:0.056,True,gad_1 gad_2 gad_3 gad_4 gad_5 gad_6 gad_7,
+gp_en_other,baars_inattention_sum,scalar,9,6,True,GP_EN:0.229,True,inattention_3 inattention_4 inattention_5 inattention_6 inattention_7 inattention_8,inattention_1 inattention_2 inattention_9
+gp_en_other,baars_hyperactivity_sum,scalar,5,5,True,GP_EN:0.084,True,hyperactivity_1 hyperactivity_2 hyperactivity_3 hyperactivity_4 hyperactivity_5,
+gp_en_other,baars_impulsivity_sum,scalar,4,4,True,GP_EN:0.704,True,impulsivity_1 impulsivity_2 impulsivity_3 impulsivity_4,
+gp_en_other,baars_sct_sum,scalar,9,6,True,GP_EN:0.924,True,sct_1 sct_3 sct_4 sct_5 sct_6 sct_8,sct_2 sct_7 sct_9

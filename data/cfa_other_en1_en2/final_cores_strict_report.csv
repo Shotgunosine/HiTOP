@@ -1,0 +1,7 @@
+pair,pconfig,pthresholds,pmetric,pscalar,pstrict,scale,core_level,n_items,config_status
+EN1_EN2,0.814,0.809,0.494,0.792,0.582,phq_sum,scalar,8,pass
+EN1_EN2,0.529,0.244,0.805,0.994,0.468,gad_sum,scalar,7,pass
+EN1_EN2,0.876,0.887,0.898,0.903,0.352,baars_inattention_sum,scalar,9,pass
+EN1_EN2,0.125,0.43,0.427,0.356,0.998,baars_hyperactivity_sum,scalar,4,pass
+EN1_EN2,0.88,0.351,0.773,0.362,0.725,baars_impulsivity_sum,scalar,4,pass
+EN1_EN2,0.73,0.381,0.625,0.855,0.832,baars_sct_sum,scalar,9,pass

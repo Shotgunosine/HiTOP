@@ -1,0 +1,15 @@
+pair,pconfig,pthresholds,pmetric,pscalar,pstrict,scale,core_level
+GP_EN,0.295,0.239,0.093,0.266,0.452,anhedonic_depression,scalar
+GP_EN,0.196,0.344,0.422,0.264,0.697,anxious_worry,scalar
+GP_EN,0.913,0.854,0.05,0.976,0.892,appetite_gain,scalar
+GP_EN,0.424,0.331,0.259,0.395,0.775,appetite_loss,scalar
+GP_EN,0.803,0.477,0.666,0.707,0.423,cognitive_problems,scalar
+GP_EN,0.627,0.622,0.481,0.447,0.903,hyposomnia,scalar
+GP_EN,0.372,0.617,0.622,0.292,0.004,indecisiveness,scalar
+GP_EN,0.651,0.291,0.558,0.084,0.524,insomnia,scalar
+GP_EN,0.281,0.453,0.678,0.881,0.58,panic,scalar
+GP_EN,0.121,0.978,0.302,0.264,0.093,separation_insecurity,scalar
+GP_EN,0.896,0.968,0.113,0.192,0.853,shame_guilt,scalar
+GP_EN,0.519,0.996,0.521,0.673,0.009,situational_phobia,scalar
+GP_EN,0.515,0.578,0.17,0.06,0.319,social_anxiety,scalar
+GP_EN,0.35,0.191,0.648,0.588,0.371,well_being,scalar

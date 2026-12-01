@@ -1,0 +1,12 @@
+core_set,pna_rule,hypothesis,test_type,variables,statistic,p_value,ci_lower,ci_upper,significant,supported,n,p_upper_tail,p_lower_tail,significant_unpredicted,perm_null_mean,perm_null_sd,half_sample_sd,n_excluded,p_half_sample
+gp_en,three_valued,C1,spearman_correlation,hitop_anhedonic_depression__core ~ phq_sum,0.8029924067839027,5.4449683176179635e-182,0.78,0.83,True,True,802,,,,,,,,
+gp_en,three_valued,C2,spearman_correlation,hitop_well_being__core ~ phq_sum,-0.5314832665688893,1.1437996656348314e-59,-0.58,-0.48,True,True,802,,,,,,,,
+gp_en,three_valued,C3,spearman_correlation,hitop_anxious_worry__core ~ gad_sum,0.8923024431629678,1.5071945443401736e-278,0.88,0.91,True,True,802,,,,,,,,
+gp_en,three_valued,C4,spearman_correlation,hitop_appetite_sum ~ phq_5,0.773868982536976,7.479982966405652e-161,0.74,0.8,True,True,802,,,,,,,,
+gp_en,three_valued,C5,spearman_correlation,hitop_cognitive_problems__core ~ phq_7,0.8111638927947596,1.4387520032246607e-188,0.79,0.83,True,True,802,,,,,,,,
+gp_en,three_valued,C6,spearman_correlation,hitop_insomnia__core ~ phq_3,0.7415730928099693,7.788213585009709e-141,0.71,0.77,True,True,802,,,,,,,,
+gp_en,three_valued,C7,logistic_regression,moodanxiety_bothered_int ~ hitop_sum_new,14.491236868903483,1.3764177851768178e-47,0.044583598083670566,0.05852986632817415,True,True,787,,,,,,,,
+gp_en,three_valued,C7_exploratory_sample1,logistic_regression,moodanxiety_bothered_int ~ hitop_sum_new [sample_type==1],9.483472674393745,2.459584458787609e-21,0.0322091863821055,0.04899094284246586,True,True,487,,,,,,,,
+gp_en,three_valued,C7_exploratory_sample2,logistic_regression,moodanxiety_bothered_int ~ hitop_sum_new [sample_type==2],4.849359901322988,1.2386051335222926e-06,0.023644320130854022,0.05572162433567664,True,True,300,,,,,,,,
+gp_en,three_valued,D2,permutation_MI_or_spearman_diff,,0.15311179573692735,0.001998001998001998,0.09687075772199186,0.20841058361011275,True,True,783,0.000999000999000999,1.0,False,0.03278792150813211,0.017066579339727,0.02850567479503592,19.0,0.001998001998001998
+gp_en,three_valued,D3,permutation_MI_or_spearman_diff,,-0.09116261033652821,0.001998001998001998,-0.14294743064212106,-0.03873614284824288,True,False,783,1.0,0.000999000999000999,True,-0.029363270535752564,0.011341372458544188,0.026508998773130104,19.0,0.001998001998001998

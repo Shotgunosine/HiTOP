@@ -1,0 +1,13 @@
+pair,pconfig,pthresholds,pmetric,pscalar,pstrict,scale,core_level,n_items,config_status
+V_EN,0.688,0.697,0.456,0.382,0.731,anhedonic_depression,scalar,3,not_testable
+V_EN,0.017,0.381,0.698,0.765,0.711,anxious_worry,scalar,3,not_testable
+V_EN,0.871,0.409,0.123,0.0,,appetite_gain,metric,4,pass
+V_EN,0.324,0.432,0.074,0.004,,appetite_loss,metric,3,not_testable
+V_EN,0.877,0.141,0.264,0.604,0.036,hyposomnia,scalar,3,not_testable
+V_EN,0.875,0.615,0.91,0.361,0.331,insomnia,scalar,3,not_testable
+V_EN,0.077,0.689,0.519,0.449,0.064,panic,scalar,5,pass
+V_EN,0.111,0.898,0.136,0.104,0.0,separation_insecurity,scalar,7,pass
+V_EN,0.993,0.296,0.574,0.217,0.02,shame_guilt,scalar,4,pass
+V_EN,0.15,0.946,0.389,0.427,0.001,situational_phobia,scalar,4,pass
+V_EN,0.965,0.203,0.135,0.078,0.01,social_anxiety,scalar,5,pass
+V_EN,0.527,0.512,0.149,0.449,0.0,well_being,scalar,4,pass

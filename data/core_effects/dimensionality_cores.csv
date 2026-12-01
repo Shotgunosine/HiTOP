@@ -1,0 +1,71 @@
+core_set,scale,group,core_level,n_core_items,converged,reason,n,phi,phi_lo,phi_hi,ecv,omega_h,omega_t,attenuation,n_inflation,attenuation_vs_unidim,n_inflation_vs_unidim,r_sum_f1,r_sum_f2
+triple,anhedonic_depression,validation,metric,6,False,2-factor EFA did not converge,,,,,,,,,,,,,
+triple,anhedonic_depression,genpop,metric,6,True,,497.0,0.887,0.675,1.099,0.908,0.876,0.933,0.936,1.141,0.969,1.065,0.93,0.946
+triple,anhedonic_depression,enriched,metric,6,True,,305.0,0.53,0.283,0.777,0.573,0.586,0.883,0.766,1.705,0.815,1.505,0.712,0.897
+triple,anxious_worry,validation,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,anxious_worry,genpop,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,anxious_worry,enriched,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,appetite_gain,validation,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,appetite_gain,genpop,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,appetite_gain,enriched,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,hyposomnia,validation,metric,4,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,hyposomnia,genpop,metric,4,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,hyposomnia,enriched,metric,4,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,insomnia,validation,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,insomnia,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,insomnia,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,panic,validation,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,panic,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,panic,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,separation_insecurity,validation,scalar,6,True,,496.0,0.748,0.586,0.91,0.793,0.76,0.891,0.872,1.316,0.924,1.172,0.862,0.9
+triple,separation_insecurity,genpop,scalar,6,True,,497.0,0.758,0.611,0.905,0.809,0.787,0.913,0.887,1.271,0.928,1.16,0.885,0.906
+triple,separation_insecurity,enriched,scalar,6,False,2-factor EFA did not converge,,,,,,,,,,,,,
+triple,situational_phobia,validation,metric,5,True,,496.0,0.651,0.405,0.897,0.692,0.666,0.844,0.816,1.502,0.888,1.269,0.843,0.826
+triple,situational_phobia,genpop,metric,5,False,2-factor EFA did not converge,,,,,,,,,,,,,
+triple,situational_phobia,enriched,metric,5,False,2-factor EFA did not converge,,,,,,,,,,,,,
+triple,social_anxiety,validation,metric,6,True,,496.0,0.857,0.722,0.992,0.887,0.847,0.918,0.921,1.18,0.961,1.084,0.928,0.918
+triple,social_anxiety,genpop,metric,6,True,,497.0,0.819,0.682,0.957,0.844,0.835,0.939,0.914,1.197,0.943,1.124,0.886,0.951
+triple,social_anxiety,enriched,metric,6,True,,305.0,0.71,0.554,0.865,0.767,0.745,0.902,0.863,1.342,0.909,1.211,0.902,0.85
+triple,well_being,validation,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,well_being,genpop,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+triple,well_being,enriched,metric,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,anhedonic_depression,genpop,scalar,5,True,,497.0,0.857,-1.026,2.739,0.863,0.836,0.922,0.914,1.196,0.952,1.104,0.882,0.952
+gp_en,anhedonic_depression,enriched,scalar,5,True,,305.0,0.619,0.343,0.895,0.665,0.658,0.871,0.811,1.519,0.869,1.323,0.791,0.879
+gp_en,anxious_worry,genpop,scalar,5,True,,497.0,0.101,-0.295,0.498,0.108,0.103,0.944,0.321,9.73,0.33,9.183,0.138,0.971
+gp_en,anxious_worry,enriched,scalar,5,False,2-factor EFA did not converge,,,,,,,,,,,,,
+gp_en,appetite_gain,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,appetite_gain,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,appetite_loss,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,appetite_loss,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,cognitive_problems,genpop,scalar,4,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,cognitive_problems,enriched,scalar,4,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,hyposomnia,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,hyposomnia,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,indecisiveness,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,indecisiveness,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,insomnia,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,insomnia,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,panic,genpop,scalar,6,True,,497.0,0.81,0.668,0.952,0.846,0.819,0.917,0.905,1.221,0.945,1.119,0.897,0.923
+gp_en,panic,enriched,scalar,6,True,,305.0,0.715,0.418,1.011,0.773,0.714,0.857,0.845,1.401,0.913,1.2,0.859,0.854
+gp_en,separation_insecurity,genpop,scalar,8,True,,497.0,0.701,0.563,0.838,0.741,0.756,0.935,0.869,1.323,0.899,1.236,0.832,0.934
+gp_en,separation_insecurity,enriched,scalar,8,True,,305.0,0.489,0.259,0.719,0.523,0.537,0.868,0.733,1.861,0.787,1.615,0.668,0.893
+gp_en,shame_guilt,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,shame_guilt,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,situational_phobia,genpop,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,situational_phobia,enriched,scalar,3,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en,social_anxiety,genpop,scalar,5,False,2-factor EFA did not converge,,,,,,,,,,,,,
+gp_en,social_anxiety,enriched,scalar,5,True,,305.0,0.788,0.456,1.12,0.804,0.775,0.902,0.881,1.29,0.927,1.163,0.839,0.935
+gp_en,well_being,genpop,scalar,5,True,,497.0,0.849,0.744,0.954,0.873,0.828,0.903,0.91,1.208,0.957,1.091,0.924,0.901
+gp_en,well_being,enriched,scalar,5,False,2-factor EFA did not converge,,,,,,,,,,,,,
+gp_en_other,phq_sum,genpop,metric,5,True,,497.0,0.823,0.7,0.947,0.85,0.835,0.925,0.914,1.198,0.95,1.108,0.909,0.927
+gp_en_other,phq_sum,enriched,metric,5,True,,305.0,0.647,0.448,0.846,0.709,0.682,0.871,0.826,1.465,0.885,1.276,0.864,0.828
+gp_en_other,gad_sum,genpop,scalar,7,True,,497.0,0.841,0.752,0.929,0.869,0.874,0.965,0.935,1.144,0.952,1.104,0.963,0.914
+gp_en_other,gad_sum,enriched,scalar,7,True,,305.0,0.651,0.513,0.789,0.694,0.723,0.931,0.85,1.383,0.881,1.288,0.92,0.82
+gp_en_other,baars_inattention_sum,genpop,scalar,6,True,,497.0,0.771,0.525,1.018,0.815,0.803,0.926,0.896,1.245,0.931,1.153,0.883,0.925
+gp_en_other,baars_inattention_sum,enriched,scalar,6,False,2-factor EFA did not converge,,,,,,,,,,,,,
+gp_en_other,baars_hyperactivity_sum,genpop,scalar,5,True,,497.0,0.785,0.415,1.155,0.802,0.792,0.904,0.89,1.263,0.936,1.141,0.877,0.915
+gp_en_other,baars_hyperactivity_sum,enriched,scalar,5,False,2-factor EFA did not converge,,,,,,,,,,,,,
+gp_en_other,baars_impulsivity_sum,genpop,scalar,4,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en_other,baars_impulsivity_sum,enriched,scalar,4,False,2-factor EFA not identified,,,,,,,,,,,,,
+gp_en_other,baars_sct_sum,genpop,scalar,6,True,,497.0,0.72,0.603,0.837,0.776,0.768,0.918,0.876,1.303,0.914,1.196,0.875,0.901
+gp_en_other,baars_sct_sum,enriched,scalar,6,False,2-factor EFA did not converge,,,,,,,,,,,,,

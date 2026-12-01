@@ -1,0 +1,31 @@
+Measure,Type,ICC,F,df1,df2,pval,CI95,lci,uci
+hitop_anhedonic_depression__invcore,"ICC(A,1)",0.7842,8.2407,254,254,0.0,[0.73 0.83],0.73,0.83
+hitop_anxious_worry__invcore,"ICC(A,1)",0.7748,7.8628,254,254,0.0,[0.72 0.82],0.72,0.82
+hitop_appetite_gain__invcore,"ICC(A,1)",0.8282,10.6123,254,254,0.0,[0.79 0.86],0.79,0.86
+hitop_hyposomnia__invcore,"ICC(A,1)",0.6602,4.9588,254,254,0.0,[0.58 0.72],0.58,0.72
+hitop_insomnia__invcore,"ICC(A,1)",0.7679,7.5993,254,254,0.0,[0.71 0.81],0.71,0.81
+hitop_shame_guilt__invcore,"ICC(A,1)",0.7711,7.7175,254,254,0.0,[0.72 0.82],0.72,0.82
+hitop_situational_phobia__invcore,"ICC(A,1)",0.7708,7.7146,254,254,0.0,[0.72 0.82],0.72,0.82
+hitop_social_anxiety__invcore,"ICC(A,1)",0.7816,8.1447,254,254,0.0,[0.73 0.83],0.73,0.83
+hitop_well_being__invcore,"ICC(A,1)",0.755,7.1823,254,254,0.0,[0.7 0.8],0.7,0.8
+hitop_anhedonic_depression__3way_invcore,"ICC(A,1)",0.7855,8.3031,254,254,0.0,[0.73 0.83],0.73,0.83
+hitop_anxious_worry__3way_invcore,"ICC(A,1)",0.7569,7.2035,254,254,0.0,[0.7 0.8],0.7,0.8
+hitop_appetite_gain__3way_invcore,"ICC(A,1)",0.8377,11.288,254,254,0.0,[0.8  0.87],0.8,0.87
+hitop_hyposomnia__3way_invcore,"ICC(A,1)",0.709,5.9632,254,254,0.0,[0.64 0.77],0.64,0.77
+hitop_insomnia__3way_invcore,"ICC(A,1)",0.7679,7.5993,254,254,0.0,[0.71 0.81],0.71,0.81
+hitop_panic__3way_invcore,"ICC(A,1)",0.7589,7.36,254,254,0.0,[0.7  0.81],0.7,0.81
+hitop_separation_insecurity__3way_invcore,"ICC(A,1)",0.7739,7.982,254,254,0.0,[0.72 0.82],0.72,0.82
+hitop_social_anxiety__3way_invcore,"ICC(A,1)",0.8029,9.1284,254,254,0.0,[0.75 0.84],0.75,0.84
+hitop_well_being__3way_invcore,"ICC(A,1)",0.6318,4.4183,254,254,0.0,[0.55 0.7 ],0.55,0.7
+hitop_anhedonic_depression__enval_invcore,"ICC(A,1)",0.7399,6.6676,254,254,0.0,[0.68 0.79],0.68,0.79
+hitop_anxious_worry__enval_invcore,"ICC(A,1)",0.6945,5.5456,254,254,0.0,[0.63 0.75],0.63,0.75
+hitop_hyposomnia__enval_invcore,"ICC(A,1)",0.6421,4.6808,254,254,0.0,[0.56 0.71],0.56,0.71
+hitop_insomnia__enval_invcore,"ICC(A,1)",0.7679,7.5993,254,254,0.0,[0.71 0.81],0.71,0.81
+hitop_panic__enval_invcore,"ICC(A,1)",0.7992,9.0695,254,254,0.0,[0.75 0.84],0.75,0.84
+hitop_separation_insecurity__enval_invcore,"ICC(A,1)",0.7978,9.0589,254,254,0.0,[0.75 0.84],0.75,0.84
+hitop_situational_phobia__enval_invcore,"ICC(A,1)",0.8057,9.3027,254,254,0.0,[0.76 0.84],0.76,0.84
+hitop_social_anxiety__enval_invcore,"ICC(A,1)",0.8075,9.3557,254,254,0.0,[0.76 0.85],0.76,0.85
+hitop_well_being__enval_invcore,"ICC(A,1)",0.6989,5.6372,254,254,0.0,[0.63 0.76],0.63,0.76
+phq_sum__invcore,"ICC(A,1)",0.8242,10.3678,254,254,0.0,[0.78 0.86],0.78,0.86
+baars_inattention_sum__invcore,"ICC(A,1)",0.7833,8.2008,254,254,0.0,[0.73 0.83],0.73,0.83
+baars_sct_sum__invcore,"ICC(A,1)",0.7645,7.472,254,254,0.0,[0.71 0.81],0.71,0.81

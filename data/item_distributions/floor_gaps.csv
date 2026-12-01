@@ -1,0 +1,5 @@
+pair,groups,n_items,gap_pp_median,gap_pp_min,gap_pp_max,items_abs_gap_ge20
+V_GP,GP wave 1 − Validation,83,27.9,-12.7,41.6,54
+V_EN,EN wave 1 − Validation,83,-1.4,-13.0,27.4,5
+GP_EN,EN wave 1 − GP wave 1,83,-29.0,-42.1,27.7,62
+GP_EN (PHQ/GAD/BAARS),EN wave 1 − GP wave 1,42,-32.7,-47.2,-20.0,42

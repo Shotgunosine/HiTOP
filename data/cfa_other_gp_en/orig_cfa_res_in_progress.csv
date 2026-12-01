@@ -1,0 +1,7 @@
+pair,pconfig,pthresholds,pmetric,pscalar,pstrict,scale
+GP_EN,0.0,NA,NA,NA,NA,phq_sum
+GP_EN,0.065,0.28,0.301,0.244,0.056,gad_sum
+GP_EN,0.0,NA,NA,NA,NA,baars_inattention_sum
+GP_EN,0.147,0.676,0.415,0.229,0.084,baars_hyperactivity_sum
+GP_EN,0.481,0.376,0.352,0.31,0.704,baars_impulsivity_sum
+GP_EN,0.0,NA,NA,NA,NA,baars_sct_sum

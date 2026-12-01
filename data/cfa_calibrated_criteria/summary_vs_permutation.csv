@@ -1,0 +1,9 @@
+method,detected_of_delta_failures,exact_level_agreement,configural_failures_flagged_at_some_level,flags_on_permutation_passing_cells,val_gp_detected,val_en_detected,gp_en_detected
+conv,19/29,12,2/11,1/8,7/8,8/12,4/9
+lrt,29/29,29,10/11,4/8,8/8,12/12,9/9
+rmsea_d_05,29/29,24,10/11,4/8,8/8,12/12,9/9
+rmsea_d_08,26/29,15,7/11,0/8,7/8,12/12,7/9
+dmi05,29/29,20,11/11,3/8,8/8,12/12,9/9
+dmi05_cfi,29/29,21,11/11,3/8,8/8,12/12,9/9
+dmi05_rmsea,15/29,9,1/11,0/8,6/8,7/12,2/9
+dmi01,27/29,19,7/11,0/8,7/8,12/12,8/9

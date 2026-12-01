@@ -1,0 +1,7 @@
+pair,pconfig,pthresholds,pmetric,pscalar,pstrict,scale,n_items,config_status
+GP2_EN1,0.001,,,,,phq_sum,8,fail
+GP2_EN1,0.0,,,,,gad_sum,7,fail
+GP2_EN1,0.007,,,,,baars_inattention_sum,9,fail
+GP2_EN1,0.103,0.92,0.053,0.062,0.452,baars_hyperactivity_sum,5,pass
+GP2_EN1,0.593,0.569,0.786,0.403,0.4,baars_impulsivity_sum,4,pass
+GP2_EN1,0.0,,,,,baars_sct_sum,9,fail

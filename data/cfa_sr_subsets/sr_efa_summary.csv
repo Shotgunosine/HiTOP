@@ -1,0 +1,4 @@
+scale,group,n,eig1,eig2,eig2_over_eig1,cfi_1f,rmsea_1f,worst_resid_pair,worst_resid,cfi_2f,rmsea_2f
+sr_social_anxiety,validation,496,3.386,0.643,0.19,0.897,0.237,hitop124~hitop1,-0.121,1.0,0.0
+sr_social_anxiety,gp,497,3.832,0.491,0.128,0.949,0.199,hitop124~hitop129,0.086,,
+sr_social_anxiety,en,305,3.435,0.648,0.189,0.96,0.15,hitop124~hitop129,0.093,1.0,0.0

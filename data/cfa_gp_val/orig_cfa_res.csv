@@ -1,0 +1,15 @@
+pair,pconfig,pthresholds,pmetric,pscalar,pstrict,scale,n_items,config_status
+V_GP,0.0,,,,,anhedonic_depression,10,fail
+V_GP,0.21,0.002,,,,anxious_worry,7,pass
+V_GP,0.939,0.214,0.004,,,appetite_gain,4,pass
+V_GP,0.429,0.021,,,,appetite_loss,3,not_testable
+V_GP,0.656,0.175,0.72,0.001,,cognitive_problems,4,pass
+V_GP,0.0,,,,,hyposomnia,5,fail
+V_GP,0.4,0.523,0.185,0.0,,indecisiveness,3,not_testable
+V_GP,0.537,0.352,0.491,0.129,0.109,insomnia,4,pass
+V_GP,0.028,,,,,panic,6,fail
+V_GP,0.02,,,,,separation_insecurity,8,fail
+V_GP,0.155,0.161,0.014,,,shame_guilt,4,pass
+V_GP,0.623,0.543,0.057,0.0,,situational_phobia,5,pass
+V_GP,0.01,,,,,social_anxiety,10,fail
+V_GP,0.543,0.152,0.015,,,well_being,10,pass

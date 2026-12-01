@@ -1,0 +1,151 @@
+scale	item_no	item
+hitop_anhedonic_depression__invcore	hitop39	It felt like there wasn’t anything interesting or fun to do.
+hitop_anhedonic_depression__invcore	hitop123	Nothing made me laugh.
+hitop_anhedonic_depression__invcore	hitop182	I was unable to enjoy things like I normally do.
+hitop_anhedonic_depression__invcore	hitop230	I felt emotionally numb.
+hitop_anhedonic_depression__invcore	hitop246	I was a lot less talkative than usual.
+hitop_anxious_worry__invcore	hitop34	Thoughts were racing through my head.
+hitop_anxious_worry__invcore	hitop89	I had a lot of nervous energy.
+hitop_anxious_worry__invcore	hitop240	"I felt nervous and ""on edge""."
+hitop_anxious_worry__invcore	hitop248	I worried about almost everything.
+hitop_anxious_worry__invcore	hitop265	I was overwhelmed by anxiety.
+hitop_appetite_gain__invcore	hitop120	I could not keep myself from eating.
+hitop_appetite_gain__invcore	hitop243	I stuffed myself with food.
+hitop_appetite_gain__invcore	hitop275	I ate even when I was not really hungry.
+appetite_loss	hitop280	My appetite was poor.
+appetite_loss	hitop283	I lost a significant amount of weight without even trying.
+appetite_loss	hitop109	I did not feel much like eating.
+cognitive_problems	hitop67	I could not stay focused on what I was doing.
+cognitive_problems	hitop159	I was unable to keep my mind on what I was doing.
+cognitive_problems	hitop189	I was easily distracted.
+cognitive_problems	hitop142	I had trouble remembering things.
+hitop_hyposomnia__invcore	hitop99	I needed much less sleep than usual.
+hitop_hyposomnia__invcore	hitop5	I had days when I never got tired.
+hitop_hyposomnia__invcore	hitop66	I did not feel tired, even though I was sleeping less than usual.
+indecisiveness	hitop21	I was indecisive.
+indecisiveness	hitop90	It was difficult for me to make decisions.
+indecisiveness	hitop95	I had trouble making up my mind.
+hitop_insomnia__invcore	hitop160	I had trouble staying asleep.
+hitop_insomnia__invcore	hitop254	I slept very poorly.
+hitop_insomnia__invcore	hitop268	I lay awake for a long time before falling asleep.
+panic	hitop15	I was short of breath.
+panic	hitop104	I felt nauseated.
+panic	hitop126	My heart was racing or pounding.
+panic	hitop211	I was trembling or shaking.
+panic	hitop215	My hands were cold or sweaty.
+panic	hitop257	I felt dizzy or lightheaded.
+separation_insecurity	hitop40	I felt insecure about important relationships in my life.
+separation_insecurity	hitop50	I wanted someone else to make decisions for me.
+separation_insecurity	hitop69	I wanted other people to take care of me.
+separation_insecurity	hitop81	I worried that others would abandon me.
+separation_insecurity	hitop113	I could not handle rejection.
+separation_insecurity	hitop136	I often felt jealous.
+separation_insecurity	hitop151	I felt that I needed the approval of others.
+separation_insecurity	hitop197	I could not stand being alone.
+hitop_shame_guilt__invcore	hitop72	I was disgusted with myself.
+hitop_shame_guilt__invcore	hitop140	I blamed myself for things.
+hitop_shame_guilt__invcore	hitop143	I felt guilty.
+hitop_situational_phobia__invcore	hitop16	I avoided riding in elevators.
+hitop_situational_phobia__invcore	hitop165	I was afraid of flying.
+hitop_situational_phobia__invcore	hitop247	I was afraid of heights.
+hitop_social_anxiety__invcore	hitop17	I was uncomfortable meeting new people.
+hitop_social_anxiety__invcore	hitop114	I had difficulty making eye contact with others.
+hitop_social_anxiety__invcore	hitop124	I avoided situations in which others were likely to watch me.
+hitop_social_anxiety__invcore	hitop236	I felt self-conscious around others.
+hitop_social_anxiety__invcore	hitop258	I found it difficult to speak up in front of others.
+hitop_well_being__invcore	hitop9	I felt like I was having a lot of fun.
+hitop_well_being__invcore	hitop23	I felt cheerful.
+hitop_well_being__invcore	hitop54	It was easy for me to laugh.
+hitop_well_being__invcore	hitop244	I felt optimistic.
+hitop_well_being__invcore	hitop281	I felt that I had a lot to look forward to.
+hitop_anhedonic_depression__3way_invcore	hitop77	I didn’t look forward to seeing friends or family.
+hitop_anhedonic_depression__3way_invcore	hitop84	I felt depressed.
+hitop_anhedonic_depression__3way_invcore	hitop92	It took a lot of effort to do everyday activities.
+hitop_anhedonic_depression__3way_invcore	hitop123	Nothing made me laugh.
+hitop_anhedonic_depression__3way_invcore	hitop182	I was unable to enjoy things like I normally do.
+hitop_anhedonic_depression__3way_invcore	hitop230	I felt emotionally numb.
+hitop_anxious_worry__3way_invcore	hitop240	"I felt nervous and ""on edge""."
+hitop_anxious_worry__3way_invcore	hitop248	I worried about almost everything.
+hitop_anxious_worry__3way_invcore	hitop265	I was overwhelmed by anxiety.
+hitop_appetite_gain__3way_invcore	hitop141	I thought a lot about food.
+hitop_appetite_gain__3way_invcore	hitop243	I stuffed myself with food.
+hitop_appetite_gain__3way_invcore	hitop275	I ate even when I was not really hungry.
+hitop_hyposomnia__3way_invcore	hitop99	I needed much less sleep than usual.
+hitop_hyposomnia__3way_invcore	hitop5	I had days when I never got tired.
+hitop_hyposomnia__3way_invcore	hitop66	I did not feel tired, even though I was sleeping less than usual.
+hitop_hyposomnia__3way_invcore	hitop231	I felt like I could go for days without sleeping.
+hitop_insomnia__3way_invcore	hitop160	I had trouble staying asleep.
+hitop_insomnia__3way_invcore	hitop254	I slept very poorly.
+hitop_insomnia__3way_invcore	hitop268	I lay awake for a long time before falling asleep.
+hitop_panic__3way_invcore	hitop104	I felt nauseated.
+hitop_panic__3way_invcore	hitop126	My heart was racing or pounding.
+hitop_panic__3way_invcore	hitop215	My hands were cold or sweaty.
+hitop_separation_insecurity__3way_invcore	hitop40	I felt insecure about important relationships in my life.
+hitop_separation_insecurity__3way_invcore	hitop69	I wanted other people to take care of me.
+hitop_separation_insecurity__3way_invcore	hitop81	I worried that others would abandon me.
+hitop_separation_insecurity__3way_invcore	hitop136	I often felt jealous.
+hitop_separation_insecurity__3way_invcore	hitop151	I felt that I needed the approval of others.
+hitop_separation_insecurity__3way_invcore	hitop197	I could not stand being alone.
+hitop_social_anxiety__3way_invcore	hitop114	I had difficulty making eye contact with others.
+hitop_social_anxiety__3way_invcore	hitop124	I avoided situations in which others were likely to watch me.
+hitop_social_anxiety__3way_invcore	hitop129	I avoided performing or giving a talk in front of others.
+hitop_social_anxiety__3way_invcore	hitop204	I felt uncomfortable being the center of attention.
+hitop_social_anxiety__3way_invcore	hitop222	I was uncomfortable entering a room when others already were present.
+hitop_social_anxiety__3way_invcore	hitop236	I felt self-conscious around others.
+hitop_well_being__3way_invcore	hitop23	I felt cheerful.
+hitop_well_being__3way_invcore	hitop149	I felt good about myself.
+hitop_well_being__3way_invcore	hitop250	I felt like I had a lot of interesting things to do.
+hitop_anhedonic_depression__enval_invcore	hitop77	I didn’t look forward to seeing friends or family.
+hitop_anhedonic_depression__enval_invcore	hitop123	Nothing made me laugh.
+hitop_anhedonic_depression__enval_invcore	hitop230	I felt emotionally numb.
+hitop_anxious_worry__enval_invcore	hitop20	I felt tense.
+hitop_anxious_worry__enval_invcore	hitop203	I felt very stressed.
+hitop_anxious_worry__enval_invcore	hitop265	I was overwhelmed by anxiety.
+hitop_hyposomnia__enval_invcore	hitop99	I needed much less sleep than usual.
+hitop_hyposomnia__enval_invcore	hitop181	I felt like I could keep going and going without ever getting tired.
+hitop_hyposomnia__enval_invcore	hitop66	I did not feel tired, even though I was sleeping less than usual.
+hitop_insomnia__enval_invcore	hitop160	I had trouble staying asleep.
+hitop_insomnia__enval_invcore	hitop254	I slept very poorly.
+hitop_insomnia__enval_invcore	hitop268	I lay awake for a long time before falling asleep.
+hitop_panic__enval_invcore	hitop15	I was short of breath.
+hitop_panic__enval_invcore	hitop104	I felt nauseated.
+hitop_panic__enval_invcore	hitop126	My heart was racing or pounding.
+hitop_panic__enval_invcore	hitop211	I was trembling or shaking.
+hitop_panic__enval_invcore	hitop215	My hands were cold or sweaty.
+hitop_separation_insecurity__enval_invcore	hitop40	I felt insecure about important relationships in my life.
+hitop_separation_insecurity__enval_invcore	hitop50	I wanted someone else to make decisions for me.
+hitop_separation_insecurity__enval_invcore	hitop69	I wanted other people to take care of me.
+hitop_separation_insecurity__enval_invcore	hitop81	I worried that others would abandon me.
+hitop_separation_insecurity__enval_invcore	hitop136	I often felt jealous.
+hitop_separation_insecurity__enval_invcore	hitop151	I felt that I needed the approval of others.
+hitop_separation_insecurity__enval_invcore	hitop197	I could not stand being alone.
+hitop_situational_phobia__enval_invcore	hitop16	I avoided riding in elevators.
+hitop_situational_phobia__enval_invcore	hitop165	I was afraid of flying.
+hitop_situational_phobia__enval_invcore	hitop225	I was afraid of the dark.
+hitop_situational_phobia__enval_invcore	hitop247	I was afraid of heights.
+hitop_social_anxiety__enval_invcore	hitop114	I had difficulty making eye contact with others.
+hitop_social_anxiety__enval_invcore	hitop129	I avoided performing or giving a talk in front of others.
+hitop_social_anxiety__enval_invcore	hitop204	I felt uncomfortable being the center of attention.
+hitop_social_anxiety__enval_invcore	hitop222	I was uncomfortable entering a room when others already were present.
+hitop_social_anxiety__enval_invcore	hitop258	I found it difficult to speak up in front of others.
+hitop_well_being__enval_invcore	hitop106	I was proud of myself.
+hitop_well_being__enval_invcore	hitop149	I felt good about myself.
+hitop_well_being__enval_invcore	hitop200	I found compliments very encouraging.
+hitop_well_being__enval_invcore	hitop250	I felt like I had a lot of interesting things to do.
+phq_sum__invcore	phq_1	Little interest or pleasure in doing things
+phq_sum__invcore	phq_3	Trouble falling or staying asleep, or sleeping too much
+phq_sum__invcore	phq_4	Feeling tired or having little energy
+phq_sum__invcore	phq_6	Feeling bad about yourself – or that you are a failure or have let yourself or your family down
+phq_sum__invcore	phq_7	Trouble concentrating on things, such as school work, reading or watching television
+baars_inattention_sum__invcore	inattention_3	Don't listen when spoken to directly
+baars_inattention_sum__invcore	inattention_4	Don't follow through on instructions and fail to finish work or chores
+baars_inattention_sum__invcore	inattention_5	Have difficulty organizing tasks and activities
+baars_inattention_sum__invcore	inattention_6	Avoid, dislike, or am reluctant to engage in tasks that require sustained mental effort
+baars_inattention_sum__invcore	inattention_7	Lose things necessary for tasks or activities
+baars_inattention_sum__invcore	inattention_8	Easily distracted by extraneous stimuli or irrelevant thoughts
+baars_sct_sum__invcore	sct_1	Prone to daydreaming when I should be concentrating on something or working
+baars_sct_sum__invcore	sct_3	Easily confused
+baars_sct_sum__invcore	sct_4	Easily bored
+baars_sct_sum__invcore	sct_5	"Spacey or ""in a fog"""
+baars_sct_sum__invcore	sct_6	Lethargic, more tired than others
+baars_sct_sum__invcore	sct_8	Slow moving

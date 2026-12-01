@@ -1,0 +1,22 @@
+subset,sr_scale,sample,n,n_items,icc,ci_lo,ci_hi
+sr_anxious_worry,Distress-Dysphoria / Anxious Worry,gp,398,3,0.8546,0.83,0.88
+sr_anxious_worry,Distress-Dysphoria / Anxious Worry,en,255,3,0.7048,0.64,0.76
+sr_anxious_worry,Distress-Dysphoria / Anxious Worry,combined,653,3,0.8638,0.84,0.88
+sr_situational_phobia,Specific Phobia Index / Situational Phobias,gp,398,4,0.7688,0.73,0.81
+sr_situational_phobia,Specific Phobia Index / Situational Phobias,en,255,4,0.7915,0.74,0.83
+sr_situational_phobia,Specific Phobia Index / Situational Phobias,combined,653,4,0.7935,0.76,0.82
+sr_insomnia_verbatim,Insomnia (verbatim 3 of 4; 4th is rewritten hitop268),gp,398,3,0.7944,0.76,0.83
+sr_insomnia_verbatim,Insomnia (verbatim 3 of 4; 4th is rewritten hitop268),en,255,3,0.7622,0.71,0.81
+sr_insomnia_verbatim,Insomnia (verbatim 3 of 4; 4th is rewritten hitop268),combined,653,3,0.8055,0.78,0.83
+sr_social_anxiety,Social Anxiety,gp,398,5,0.8802,0.86,0.9
+sr_social_anxiety,Social Anxiety,en,255,5,0.7691,0.71,0.81
+sr_social_anxiety,Social Anxiety,combined,653,5,0.8684,0.85,0.89
+sr_shame_guilt,Distress-Dysphoria / Shame-Guilt,gp,398,3,0.8274,0.79,0.86
+sr_shame_guilt,Distress-Dysphoria / Shame-Guilt,en,255,3,0.7767,0.72,0.82
+sr_shame_guilt,Distress-Dysphoria / Shame-Guilt,combined,653,3,0.8481,0.83,0.87
+sr_well_being_partial,"Well-being (4 of 5; ""I felt motivated"" not fielded)",gp,398,4,0.855,0.83,0.88
+sr_well_being_partial,"Well-being (4 of 5; ""I felt motivated"" not fielded)",en,255,4,0.7047,0.64,0.76
+sr_well_being_partial,"Well-being (4 of 5; ""I felt motivated"" not fielded)",combined,653,4,0.837,0.81,0.86
+sr_panic_partial,Panic (3 of 5),gp,398,3,0.8086,0.77,0.84
+sr_panic_partial,Panic (3 of 5),en,255,3,0.7572,0.7,0.81
+sr_panic_partial,Panic (3 of 5),combined,653,3,0.8218,0.8,0.85
