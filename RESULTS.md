@@ -1496,9 +1496,13 @@ number corrections.
 - **`NB_2_cfa_as_reg.ipynb` is committed without outputs.** It is the
   main confirmatory notebook; its results are in `data/cfa/`. Re-executing
   it takes days and would rewrite those tables.
-- **The result tables cited here are not in the repository** (`data/` is
-  not tracked, apart from the two crosswalk tables). They need to be
-  archived (e.g. on OSF) or tracked.
+- **Data in the repository.** Since 2026-12-01 the result tables cited
+  here, the preprocessed datasets and the inputs are tracked under
+  `data/`. The survey exports are de-identified copies (case ID replaced
+  by an arbitrary `subject_id`; state, education, marital status, income
+  and number of children removed; `notebooks/deidentify_raw_exports.py`).
+  No result changed: the regenerated datasets match the originals in
+  every remaining column and the ICC tables are byte-identical.
 - **Calibration of the permutation ladder.** A small simulation
   (`review_checks/perm_sim.R`: 5 items, 100 replicates per condition,
   strict invariance holding while latent means and variances differ as in

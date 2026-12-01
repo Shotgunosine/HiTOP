@@ -18,7 +18,7 @@ for bname in ['_backup_pre_n_fixes_20261124','_backup_pre_review_fixes_20261113'
 # table source age and point-level wave dependence
 v=pd.read_excel('data/ValSample/inters23.xlsx');print('validation age',len(v),v.age.mean())
 for sample in ['gp','en']:
- d=pd.read_csv('data/finaldata/dat_'+sample+'_gridall_full.csv');print('wave paired rows',sample,len(d),'unique',d.caseid.nunique())
+ d=pd.read_csv('data/finaldata/dat_'+sample+'_gridall_full.csv');print('wave paired rows',sample,len(d),'unique',d.subject_id.nunique())
  for c in ['phq_sum','gad_sum','baars_sum']:
   x=d[c].values;y=d[c+'_recontact'].values;n=len(x);ind=np.sqrt((np.var(x,ddof=1)+np.var(y,ddof=1))/n);paired=np.std(y-x,ddof=1)/np.sqrt(n);print('wave dependence',sample,c,'Pearson',np.corrcoef(x,y)[0,1],'SE_independent',ind,'SE_paired',paired,'ratio',ind/paired)
 # inspect old round-trip completeness and status labels without mutation

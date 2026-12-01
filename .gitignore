@@ -6,13 +6,32 @@ log/
 # crash dumps from permutation runs
 crashes/
 
-# data files (git add -f to track specific files)
-data/
+# data-like files are ignored everywhere except under data/
 *.csv
 *.tsv
 *.pkl
 *.rds
 *.xlsx
+!data/**/*.csv
+!data/**/*.tsv
+!data/**/*.pkl
+!data/**/*.xlsx
+
+# under data/: never tracked
+# - the survey exports as delivered (case IDs, state and other unused
+#   demographics; see notebooks/deidentify_raw_exports.py) and archives that
+#   still contain them
+data/_original_identified/
+data/archived_results.zip
+xpa7v-osfstorage-archive.zip
+# - row-level copies written for R on every model fit
+data/**/temp/
+data/**/manual_temp/
+data/**/*_temp.csv
+# - backups, rehearsal runs and run logs
+data/_backup_*/
+data/rehearsal*
+data/**/*.log
 
 # notebook checkpoints
 .ipynb_checkpoints/

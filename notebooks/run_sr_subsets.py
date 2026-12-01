@@ -85,8 +85,8 @@ def run_icc(out_dir):
 
     data_gp = pd.read_csv(FIN_DIR / 'dat_gp_gridall_full.csv', index_col=0)
     data_en = pd.read_csv(FIN_DIR / 'dat_en_gridall_full.csv', index_col=0)
-    data_gp = data_gp.rename(columns={'caseid': 'Subject'})
-    data_en = data_en.rename(columns={'caseid': 'Subject'})
+    data_gp = data_gp.rename(columns={'subject_id': 'Subject'})
+    data_en = data_en.rename(columns={'subject_id': 'Subject'})
     samples = {'gp': data_gp, 'en': data_en,
                'combined': pd.concat([data_gp, data_en])}
 

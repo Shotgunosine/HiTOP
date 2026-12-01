@@ -27,7 +27,7 @@ for c in labs:
     p = my[c].astype(float).mean()
     print(f'  {c:22s} base rate {p:.3f}  H={H(p):.3f} nats   by sample_type: ' + ', '.join(f'{k}: {v:.3f}' for k, v in my.groupby('sample_type')[c].apply(lambda s: s.astype(float).mean()).items()))
 print('  n distinct values: hitop_sum', my.hitop_sum_invcores.nunique(), ' baars', my.baars_sum_d3.nunique(), ' dep', my.hitop_all_depression__core.nunique(), ' anx', my.hitop_all_anxiety__core.nunique())
-obs = calc_dhs(my[['caseid', 'sample_type'] + COLS_FOR_D], pid=-1)
+obs = calc_dhs(my[['subject_id', 'sample_type'] + COLS_FOR_D], pid=-1)
 print('observed', {k: round(obs[k], 4) for k in DH_NAMES})
 pairs = {'D2': ('hitop_sum_invcores', 'moodanxiety_bothered', 'attention_bothered', 'hitop_v_mab', 'hitop_v_ab'),
          'D3': ('baars_sum_d3', 'attention_bothered', 'moodanxiety_bothered', 'baars_v_ab', 'baars_v_mab'),
@@ -44,7 +44,7 @@ for nm, (x, la, lb, ka, kb) in pairs.items():
 
 # (2) jitter noise: same data, different random_state for the tie-breaking noise
 t0 = time.time()
-base = my[['caseid', 'sample_type'] + COLS_FOR_D]
+base = my[['subject_id', 'sample_type'] + COLS_FOR_D]
 jit = pd.DataFrame([calc_dhs(base, pid=s, random_state=1000 + s) for s in range(200)])
 print(f'\njitter-only SD over 200 random_state values (full sample, no resampling) [{time.time()-t0:.0f}s]:')
 print(jit[DH_NAMES + ['hitop_v_mab', 'hitop_v_ab', 'baars_v_ab', 'baars_v_mab']].std().round(4).to_string())

@@ -22,10 +22,10 @@ for sample,dat in [('gp',gp),('en',en),('combined',pd.concat([gp,en]))]:
   for r in a[(a['sample']==sample)&(a.max_days==lim)].itertuples():
    value=icc(sub[[r.Measure,r.Measure+'_recontact']].to_numpy());nchecks+=1
    if abs(value-r.ICC)>5.01e-5:fails.append((sample,lim,r.Measure,value,r.ICC))
- print('ICC sample',sample,'n',len(dat),'unique caseids',dat.caseid.nunique(),'mean hitop',dat.hitop_sum.mean(),flush=True)
+ print('ICC sample',sample,'n',len(dat),'unique caseids',dat.subject_id.nunique(),'mean hitop',dat.hitop_sum.mean(),flush=True)
  if sample!='combined':print('gap',sample,dat.days_between.describe().to_dict(),'over7',int((dat.days_between>7).sum()),'over14',int((dat.days_between>14).sum()),flush=True)
 print('ICC independently recomputed',nchecks,'mismatches',fails,flush=True)
-print('between sample ID overlap',len(set(gp.caseid)&set(en.caseid)),flush=True)
+print('between sample ID overlap',len(set(gp.subject_id)&set(en.subject_id)),flush=True)
 # Verify scoring, categories, missingness from finaldata.
 for sample in ['gp','en']:
  for suffix in ['grid1st_full','gridall_full']:

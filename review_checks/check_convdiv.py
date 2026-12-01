@@ -24,7 +24,7 @@ for c in ['moodanxiety_bothered', 'attention_bothered', 'mood_bothered', 'anxiet
     p = my[c].astype(float).mean()
     print(f'  {c:22s} p={p:.3f} H={H(p):.3f}   by sample_type: ' +
           ', '.join(f'{k}: {v:.3f}' for k, v in my.groupby("sample_type")[c].apply(lambda s: s.astype(float).mean()).items()))
-obs = calc_dhs(my[['caseid', 'sample_type'] + COLS_FOR_D], pid=-1)
+obs = calc_dhs(my[['subject_id', 'sample_type'] + COLS_FOR_D], pid=-1)
 print('\nobserved:', {k: round(obs[k], 4) for k in ['d1','d2','d3','d4','d5','hitop_v_mab','hitop_v_ab','baars_v_ab','baars_v_mab']})
 # normalised MI (uncertainty coefficient) = MI / H(label)
 for nm, a, b, la, lb in [('D2', 'hitop_v_mab', 'hitop_v_ab', 'moodanxiety_bothered', 'attention_bothered'),
