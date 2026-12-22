@@ -64,3 +64,9 @@ __pycache__/
 
 # rehearsal artifacts (patched notebook copies with outputs)
 notebooks/zz_rehearsal_*.ipynb
+
+# Biowulf runs
+*.sif
+/logs/
+/perm_calibration_chunks/
+/perm_calibration_pilot/

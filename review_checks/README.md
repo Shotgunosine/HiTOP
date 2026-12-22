@@ -15,6 +15,6 @@ Run from the repository root with the pixi environment on the path:
 | `c2_bootstrap_check.py` | The D3 base-rate calculation (binormal model) and checks of the bootstrap tests of equality |
 | `n6_d5_seed_stability_full.py` | D4/D5 over ten permutation seeds, and the pooled p-values (about 11 min) |
 | `f7_scan.py <output dir>` | Largest loading in every baseline and core fit; basis of `DEGENERATE_LOADING_BOUND` in `hitop_cfa.measeq`. Needs `TMPDIR` set |
-| `perm_sim.R` | The small calibration simulation of the permutation ladder |
+| `perm_sim.R`, `perm_sim_summary.R` | Calibration simulation of the permutation ladder, and its summary. The full-size run on Biowulf is described in `hpc/HANDOFF_perm_calibration.md` |
 | `tools/run_notebook_inprocess.py` | Executes a notebook without a Jupyter kernel |
 | `tools/nbpatch.py`, `tools/nbout.py` | Scripted edits to notebook cells; print a notebook's stored outputs |
