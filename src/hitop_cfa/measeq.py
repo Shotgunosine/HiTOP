@@ -184,7 +184,7 @@ def fit_is_converged(r_fit_name):
 
 
 # Largest absolute loading among the 413 baseline and core fits behind the
-# reported results is 3.95 (audit, review_checks/audit/f7_scan.py); the two
+# reported results is 3.95 (audit, review_checks/f7_scan.py); the two
 # known degenerate fits have a loading near 1e9. A bound of 10 separates them.
 DEGENERATE_LOADING_BOUND = 10.0
 

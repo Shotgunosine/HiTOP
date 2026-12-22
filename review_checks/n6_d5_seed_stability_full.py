@@ -1,10 +1,10 @@
 """N6/N8: seed stability of the D4/D5 verdicts (GP-EN cores), redone so that every rerun
-matches the reported run. check_d4d5_stability.py requests only d4/d5/exd4/exd5, which
+matches the reported run. An earlier check (at the tag PreCut) requested only d4/d5/exd4/exd5, which
 changes the RNG draws (N8), so even its seed-12345 row is not the reported run. Here every
 call requests all hypotheses, as NB_core_effects.ipynb does; seed 12345 must reproduce the
 saved data/core_effects/convdiv_gp_en.csv. It ends with the p pooled over all seeds.
 Run from the repo root (~1 min per seed):
-    python review_checks/second_review/n6_d5_seed_stability_full.py
+    python review_checks/n6_d5_seed_stability_full.py
 """
 import io, contextlib, os, warnings
 warnings.filterwarnings('ignore')

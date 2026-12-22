@@ -362,7 +362,7 @@ per `HPC.md`, pickles copied home 2026-08; anhedonic_depression completed
 locally 2026-09-28).
 
 How to read "passes" and "none found": a subset passes only if no test
-rejects at .05 across up to 12 tests (three pairs × four delta levels,
+rejects at .05 across up to 12 tests (three pairs × three delta levels,
 plus configural where it is testable); a subset is set aside if any one
 rejects, or if the parametric pre-screen rejects at .005, or if a model
 does not converge. With that many tests a truly invariant subset can be
@@ -538,8 +538,8 @@ full PHQ-8, all three are also supported (deviation 11).
 | D1 HiTOP↔GAD/PHQ > HiTOP↔BAARS | Δρ = .105, p = .002 | Δρ = .101, p = .004 | Δρ = .100, p = .002 | Δρ = .092, p = .002 | **supported** |
 | D2 HiTOP → mood/anx-bothered > attention-bothered | ΔMI = .205, p = .002 | ΔMI = .160, p = .002 | ΔMI = .165, p = .002 | ΔMI = .154, p = .002 | **supported** (pooled sample; see AUCs) |
 | D3 BAARS → attention > mood/anx | ΔMI = −.084, p = .002 | ΔMI = −.085, p = .002 | ΔMI = −.084, p = .002 | ΔMI = −.084, p = .002 | **not supported**; significant in the unpredicted direction on the MI scale, a base-rate effect (no difference in AUC) |
-| D4 HiTOP-mood → mood > anxiety | ΔMI = .035, p = .060 | ΔMI = .044, p = .004 | ΔMI = .028, p = .12 | ΔMI = .027, p = .13 | **supported under the confirmatory GP–EN cores only** |
-| D5 HiTOP-anx → anxiety > mood | ΔMI = −.006, p = .83 | ΔMI = .016, p = .036 | ΔMI = .001, p = .42 | ΔMI = −.001, p = .48 | **supported under the confirmatory GP–EN cores only**, borderline |
+| D4 HiTOP-mood → mood > anxiety | ΔMI = .035, p = .060 | ΔMI = .044, p = .004 | ΔMI = .028, p = .12 | ΔMI = .027, p = .13 | **supported by the preregistered test under the confirmatory GP–EN cores only**; the difference in AUC is supported under all four scorings |
+| D5 HiTOP-anx → anxiety > mood | ΔMI = −.006, p = .83 | ΔMI = .016, p = .036 | ΔMI = .001, p = .42 | ΔMI = −.001, p = .48 | **preregistered test met under the confirmatory GP–EN cores only**, borderline; no evidence that the two associations differ (no difference in AUC under any scoring) |
 
 - **D3.** The negative mutual-information difference is a base-rate
   effect, not evidence that the BAARS total predicts mood/anxiety better.
@@ -549,7 +549,7 @@ full PHQ-8, all three are also supported (deviation 11).
   95% CI −.038 to .039), and two indicators predicted equally well at
   those base rates differ in mutual information by about −.09 under a
   binormal model, against −.084 observed
-  (`review_checks/audit/c2_bootstrap_check.py`). Within the
+  (`review_checks/c2_bootstrap_check.py`). Within the
   general-population sample the BAARS total predicts attention-bothered
   better (.92 vs .81; difference .11, 95% CI .07 to .16), as
   hypothesised, and within the enriched sample slightly worse (.69 vs
@@ -557,7 +557,7 @@ full PHQ-8, all three are also supported (deviation 11).
 - **D2** is supported by the preregistered test under every scoring, but
   the support comes from the pooled and enriched samples (AUC .865 vs .773 pooled; .78 vs .59 enriched). Within the general-population sample the
   HiTOP sum predicts the two indicators equally (.83 vs .83).
-- **D4** reaches significance only with the GP–EN cores, the
+- **D4** meets the preregistered test only with the GP–EN cores, the
   preregistered scoring (p = .004; .006 when ten permutation seeds are
   pooled). Its half-sample interval there, −.006 to .094, still includes
   zero. The direction is consistent within both samples (AUC .84
@@ -566,9 +566,10 @@ full PHQ-8, all three are also supported (deviation 11).
   (p = .036) and under no other scoring. The value is borderline, and a
   1000-permutation p near .04 carries a Monte Carlo standard error of
   about .009: rerun with nine other permutation seeds it ranges from .028
-  to .054, and pooling the ten runs (10,010 permutations) gives p = .041,
+  to .054, and pooling the ten runs (10,000 permutations, plus the observed
+  statistic counted once per run) gives p = .041,
   with a 95% Monte Carlo interval of .036 to .047
-  (`review_checks/second_review/n6_d5_seed_stability_full.py`). Its
+  (`review_checks/n6_d5_seed_stability_full.py`). Its
   half-sample interval, −.029 to .060, includes zero, so the size of the
   difference is not pinned down. An earlier version of this section called
   D5 "not established" on the strength of a seed check that did not
@@ -634,8 +635,10 @@ Across the four scorings:
 Fourteen of the sixteen hypothesis rows have the same outcome under all
 four scorings; D4 and D5 are the two that differ. Core scoring changes no
 convergent conclusion. For the divergent hypotheses it matters: the
-confirmatory GP–EN scoring supports D4 where full-scale scoring does not
-quite (p = .060), and supports D5 where no other scoring comes close.
+preregistered test is met for D4 under the confirmatory GP–EN scoring but
+not quite under full-scale scoring (p = .060), and for D5 under the GP–EN
+scoring alone. The tests of equality do not depend on the scoring in this
+way: they support D4 under all four (AUC bootstrap) and D5 under none.
 
 ![Validity hypotheses under the four scorings](figures/convdiv_core_comparison.png)
 
@@ -780,9 +783,7 @@ lowest are .70).
 ### Revision history
 
 - **November 2026 reviews.** Three independent code reviews and audits of
-  them (2026-11-13, 2026-11-24, 2026-11-30;
-  `HANDOFF_review_findings_and_fixes.md`,
-  `HANDOFF_review_audit_addendum.md`, `review_checks/codex/REVIEW.md`) led
+  them (2026-11-13, 2026-11-24, 2026-11-30; records at the tag `PreCut`) led
   to corrections. The invariance ladders, the invariant cores and the ICC
   values did not change. The divergent validity tests were recomputed
   (two-sided, as preregistered; mutual information averaged over 20
@@ -846,12 +847,6 @@ the git tag `PreCut` (`git checkout PreCut`).
 
 ### Pending
 
-- **Open from the 2026-11-30 review** (`review_checks/codex/REVIEW.md`):
-  - *C5.* The worker record stores the requested worker count when
-    semTools silently runs serially (one worker) or caps the count.
-  - Small corrections: the exhaustive searches test three delta levels
-    plus configural per pair; the pooled ten-seed p uses 10,000
-    permutations plus ten copies of the observed statistic.
 - **`NB_2_cfa_as_reg.ipynb` is committed without outputs.** It is the
   main confirmatory notebook; its results are in `data/cfa/`. Re-executing
   it takes days and would rewrite those tables.

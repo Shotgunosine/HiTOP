@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from scipy import stats
 from sklearn.metrics import roc_auc_score
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from hitop_cfa.convdiv import (ANX_SCALES, DEP_SCALES, HITOP_SUM_SCALES, MI_HYPS,
                                _auc, _mi, _pna_mask, _spearman, add_core_aliases,

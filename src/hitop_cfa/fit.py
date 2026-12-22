@@ -77,6 +77,37 @@ def push_model_to_r(scalename, list_of_items, mydata_python, mydata_temp_path):
     ro.globalenv['group'] = 'whichdata'
 
 
+def _effective_workers(requested, detected=None):
+    """Worker count semTools will really use for ``ncpus=requested``.
+
+    Mirrors semTools' internal checkPermArgs, which silently replaces a
+    count above detectCores() by detectCores() - 1 and runs serially when
+    the result is 1 or less. Returns 0 for a serial run. ``detected``
+    overrides detectCores() (for testing).
+    """
+    n = int(requested)
+    if detected is None:
+        detected = int(ro.r('local({d <- parallel::detectCores(); '
+                            'if (is.na(d)) -1L else d})')[0])
+    if 0 < detected < n:
+        n = detected - 1
+    return n if n > 1 else 0
+
+
+def _record_multicore_call(requested, fallback):
+    """Log a completed multicore call with the workers actually used."""
+    used = _effective_workers(requested)
+    if used == 0:
+        fallback = 'serial'
+        PERMUTE_FALLBACKS['serial'] += 1
+        print(f"  [WARN] semTools ran serially ({requested} worker(s) "
+              f"requested) -- the seed is NOT reset on this path")
+    elif used != requested:
+        print(f"  [WARN] semTools used {used} workers, not the {requested} "
+              f"requested")
+    PERMUTE_CALLS.append((used, fallback))
+
+
 def permute_measeq_with_retry(num_iter, cpus_to_use, **kwargs):
     """Run semTools::permuteMeasEq with the retry-with-fewer-cores fallbacks.
 
@@ -95,13 +126,14 @@ def permute_measeq_with_retry(num_iter, cpus_to_use, **kwargs):
     that fired to ``PERMUTE_CALLS``. Callers that save results read that
     record with ``take_permute_usage()`` and store it beside the p-values
     (``workers_used``, ``permute_fallback``); the requested ``cpus_to_use``
-    alone is wrong after a fallback.
+    alone is wrong after a fallback, or when semTools caps the count or runs
+    serially by itself (see ``_effective_workers``).
     """
     try:
         out = semtools.permuteMeasEq(
             nPermute=num_iter, parallelType="multicore", ncpus=cpus_to_use,
             **kwargs)
-        PERMUTE_CALLS.append((int(cpus_to_use), 'none'))
+        _record_multicore_call(cpus_to_use, 'none')
         return out
     except RRuntimeError as exc:
         PERMUTE_FALLBACKS['half_workers'] += 1
@@ -112,7 +144,7 @@ def permute_measeq_with_retry(num_iter, cpus_to_use, **kwargs):
             out = semtools.permuteMeasEq(
                 nPermute=num_iter, parallelType="multicore",
                 ncpus=cpus_to_use // 2, **kwargs)
-            PERMUTE_CALLS.append((int(cpus_to_use // 2), 'half_workers'))
+            _record_multicore_call(cpus_to_use // 2, 'half_workers')
             return out
         except RRuntimeError as exc2:
             PERMUTE_FALLBACKS['serial'] += 1

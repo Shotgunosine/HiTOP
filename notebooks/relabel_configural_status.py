@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Add an explicit configural status to the SAVED ladder tables (no model is refit).
 
-Background (HANDOFF_review_findings_and_fixes.md F7; HANDOFF_review_audit_addendum.md):
+Background (finding F7 of the 2026-11 review; record at the git tag PreCut):
 a one-factor model on three items is saturated (df = 0), so its configural permutation
 p-value compares floating-point residue. The ladder code now skips that test and records
 'not_testable' (hitop_cfa.fit / stepwise_* / exhaustive), but the tables saved before that

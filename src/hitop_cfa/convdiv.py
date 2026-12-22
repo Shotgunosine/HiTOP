@@ -6,7 +6,7 @@ the same tests against different invariant-core sets. The preregistered
 statistics are unchanged (Spearman via pingouin, logistic GLM for C7,
 scikit-learn's mutual_info_classif with k = 3, permutations stratified by
 sample_type). Following the 2026-11 review and audit
-(HANDOFF_review_findings_and_fixes.md, HANDOFF_review_audit_addendum.md)
+(records at the git tag PreCut)
 this module now differs from NB_4 in five ways:
 
 1. TWO-SIDED tests, as preregistered. p = min(1, 2 * min(upper tail, lower

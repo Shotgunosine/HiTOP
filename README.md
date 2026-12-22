@@ -29,7 +29,7 @@ and tested their convergent and divergent validity against existing robust scale
 
 All preprocessing and analyses were conducted in Python, using Jupyter Notebooks. See below for instructions on obtaining the data and installing dependencies.
 
-Start with **RESULTS.md**: it states every reported result, names the notebook that produced it, and lists the deviations from the preregistration. The record of corrections is in `HANDOFF_measeq_fix.md` (the Wu–Estabrook invariance models) and in `HANDOFF_review_findings_and_fixes.md` with `HANDOFF_review_audit_addendum.md` (the 2026-11 code review and its independent audit).
+Start with **RESULTS.md**: it states every reported result, names the notebook that produced it, and lists the deviations from the preregistration. The record of corrections is in `HANDOFF_measeq_fix.md` (the Wu–Estabrook invariance models) and, for the 2026-11 code reviews and their audits, at the git tag `PreCut`. Scripts that back individual numbers are in `review_checks/`.
 
 The shared analysis code is the `hitop_cfa` package under `src/` (installed editable by pixi). Notebooks, in the order they depend on each other:
 
