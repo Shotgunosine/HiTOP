@@ -26,8 +26,6 @@ from .stepwise_scalar import (cfa_test_scalar_with_mi,
                               do_stepwise_scalar_from_metric_run,
                               extract_item_mis_from_scalar,
                               load_metric_run)
-from .effect_size import (dif_effect_sizes, scalar_residual_bias,
-                          summary_row)
 from .ladder import (configural_status, first_failing_level,
                      highest_level_passed)
 from .convdiv import (ALL_HITOP_SCALES, ANX_SCALES, DEP_SCALES, bootstrap_divergent,
@@ -36,8 +34,6 @@ from .convdiv import (ALL_HITOP_SCALES, ANX_SCALES, DEP_SCALES, bootstrap_diverg
                       add_core_sum_columns, calc_dhs,
                       check_convergent_hypotheses, divergent_results_table,
                       prepare_divergent_data, resolve_cores, run_divergent)
-from .efa import (configural_efa_report, dimensionality_effect_sizes,
-                  polychoric_efa)
 from .exhaustive import (exhaustive_cfa_ablations,
                          exhaustive_search_scale,
                          screened_ladder_test,

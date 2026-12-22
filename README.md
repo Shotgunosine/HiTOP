@@ -34,13 +34,19 @@ Start with **RESULTS.md**: it states every reported result, names the notebook t
 The shared analysis code is the `hitop_cfa` package under `src/` (installed editable by pixi). Notebooks, in the order they depend on each other:
 
 + **NB_1_preprocess_and_descriptive.ipynb** preprocesses the raw data, writes `data/finaldata/`, and collects descriptive statistics.
-+ **NB_2_cfa_as_reg.ipynb** runs the confirmatory invariance ladders (validation / general population / enriched, three pairs), the stepwise searches for invariant cores, and the strict-level report. The per-pair and other-instrument variants are **NB_2_cfa_as_reg_{gp_en,en_val,gp_val}.ipynb** and **NB_2_cfa_as_reg_other_*.ipynb**; **NB_2_cfa_exploratory.ipynb** runs the exhaustive subset searches. These take hours to days (1000 permutations per test).
++ **NB_2_cfa_as_reg.ipynb** runs the confirmatory invariance ladders (validation / general population / enriched, three pairs), the stepwise searches for invariant cores, and the strict-level report. The per-pair variants are **NB_2_cfa_as_reg_{gp_en,en_val,gp_val}.ipynb**, and **NB_2_cfa_as_reg_other_gp_en.ipynb** runs the PHQ-8, GAD-7 and BAARS-IV scales between the general-population and enriched samples; **NB_2_cfa_exploratory.ipynb** runs the exhaustive subset searches. These take hours to days (1000 permutations per test).
 + **NB_3_ICC.ipynb** computes test-retest reliability; **NB_icc_plots.ipynb** draws the ICC figure.
-+ **NB_core_effects.ipynb** runs the preregistered convergent and divergent validity hypotheses under each scoring, and the effect sizes of residual non-invariance in the cores. (**NB_4_convdiv.ipynb** is the original validity notebook, kept as a paper trail and superseded.)
-+ **NB_invariance_effect_sizes.ipynb**, **NB_practical_significance.ipynb**, **NB_conventional_criteria.ipynb**, **NB_calibrated_criteria.ipynb**, **NB_phq8_gp_en_followup.ipynb**, **NB_item_distributions.ipynb** and **NB_invariance_plot.ipynb** are the exploratory analyses and figures described in RESULTS.md.
++ **NB_core_effects.ipynb** runs the preregistered convergent and divergent validity hypotheses under each scoring. (**NB_4_convdiv.ipynb** is the original validity notebook, kept as a paper trail and superseded.)
++ **NB_phq8_gp_en_followup.ipynb**, **NB_item_distributions.ipynb** and **NB_invariance_plot.ipynb** are the exploratory analyses and figures described in RESULTS.md; `notebooks/build_hitopsr_crosswalk.py` and `notebooks/run_sr_subsets.py` produce the HiTOP-SR crosswalk and subset results.
 + **NB_5_compare_to_archived.ipynb** compares against the archived pre-correction results on OSF; its equality checks are expected to fail.
 
 The result tables that RESULTS.md cites are tracked under `data/`, alongside the inputs. Row-level temp files written during model fitting, backups and run logs are not tracked.
+
+## Analyses removed from this version
+
+The repository was cut back on 2026-12-01 to the analyses reported in RESULTS.md. Earlier exploratory work is preserved at the git tag `PreCut`, with its notebooks, package code, result tables and figures: the wave and crossed-wave invariance comparisons, the effect sizes of the invariance violations and of the invariant cores, the conventional ΔCFI/ΔRMSEA screen, the calibrated alternatives (RMSEA_D and dynamic cutoffs), and the comparison of decision rules with effect size. To see it:
+
+`git checkout PreCut`
 
 If you come across an issue, please submit it in this repository or reach out to [Marie Zelenina](https://github.com/mariezelenina) or [Dylan Nielson](https://github.com/Shotgunosine) with questions.
 
