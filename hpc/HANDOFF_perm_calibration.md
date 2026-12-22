@@ -37,10 +37,28 @@ problems (see "Calibration of the permutation ladder" under Pending in
 Each replicate seeds itself from its cell and number, so results do not
 depend on chunking, core count or resubmission.
 
+## Where you are running
+
+You are in an `spersist` session, which is itself a Slurm job. Confirm with
+`hostname` and `echo $SLURM_JOB_ID`, and see its cores, memory and time left
+with `scontrol show job $SLURM_JOB_ID`.
+
+- Run the container check (step 2) and the summary (step 5) directly in the
+  session. Build the container there only if it has enough memory and
+  scratch space; otherwise use a batch job.
+- Submit the pilot and the full run with `sbatch`. They are separate jobs
+  and keep running if the session ends. Never run the full simulation inside
+  the session.
+- The session may end before the array does. After submitting, append the job
+  ID, time and exact command to `logs/STATUS.md`, and update it at each step.
+- **If you are resuming,** read `logs/STATUS.md`, then check `squeue --me`
+  and count the files in `perm_calibration_chunks/` (180 when complete)
+  before submitting anything.
+
 ## Rules
 
-- Do not run simulations or build the container on the login node. Use an
-  interactive session or a batch job.
+- If you find you are on a login node after all, do not run simulations or
+  build the container there.
 - Do not change the design, seeds, replicate count or permutation count. If
   something seems wrong with them, stop and ask.
 - Do not edit `RESULTS.md`, and do not push. The user does both.
@@ -61,7 +79,7 @@ section 1. Then set its full path:
 
     export SIF=/full/path/to/hitop-cfa.sif
 
-### 2. Verify it (about 1 minute, on a compute node)
+### 2. Verify it (about 1 minute, in the session)
 
     apptainer exec --bind "$PWD" "$SIF" bash -c '
       source /opt/hitop/activate.sh
@@ -103,7 +121,8 @@ Keep pilot output in its own directory. The summary script rejects a mix.
     sbatch --export=ALL,SIF=$SIF hpc/perm_calibration.sbatch
 
 Expect about 2,100-2,800 core-hours: 8-11 hours at 25 tasks at once, plus
-queue time. Tell the user the job ID. Poll sparingly (every 30 minutes or
+queue time. Record the job ID in
+`logs/STATUS.md` and tell the user. Poll sparingly (every 30 minutes or
 more).
 
 If tasks fail, read their logs, fix the cause and submit the same command
